@@ -1,0 +1,220 @@
+CHANGE HISTORY AND TECHNICAL NOTES
+==================================
+Current version: 0.5.4 (all four games). Start with README.md.
+This is the working log, oldest approach included, so older entries mention files and folders that are not
+in this repo. The 0.4.x and 0.5.x entries are at the end.
+
+STATUS (Dec 24, 2026): PS II v1.6 + PS IV 0.3.6 are in ONE patch: USE PSC_English_0.3.6.ssp.
+  (Numbering: the old PSC_English_v3.x files are the same series, 0.3.x.)
+  (The PS2_English_v1.x.ssp files are PS II only; PSC_English_v2.x were PS IV work-in-progress.)
+  Test disc: test_build\PSC_EN_0.3.6.cue.  Builder: ps4\build_ps4.py (+ merge.py, pairs.py, kosenc.py,
+  strings_patch.py, tail2.py, extract_strings.py), packaged by tools\make_ssp_all.py.
+
+PHANTASY STAR IV (English) - what is done
+  - All dialogue (26 JP trees, 375 map-bundle copies + the 14 event trees in chunk 2) is the US script,
+    pair-encoded into the JP 16x16 font (two 8x16 US letters per glyph slot; top 210 pairs = 1-byte
+    codes, the rest in the kanji table).  Title prologue / attract narration re-flowed to 26-char lines.
+  - Window/menu strings (chunk 3 tail rebuilt + ~450 pointers remapped), US window font added
+    (Title_ArtPtrs table), save-slot screen, field menu, status/item/tech windows: English.
+  - v2.8  Menu crash fixed (chunk 3 pointer remap missed the +R0 base -> F2 jump table into garbage).
+  - v2.9  Dialogue lines that were exactly 16 cells (31-32 chars) followed by a newline lost the next
+          line: the JP renderer auto-wraps at 16 cells and does not swallow the following $FC like the
+          US code does -> the encoder now drops that $FC.  ("Oops! I wandered around and now" bug,
+          almost certainly the "skipped dialogue after the principal" and Hahn reports.)
+          "e e e e" window when examining nothing: the raw strings after the event trees in chunk 2
+          (WinTiles_PlayerNothingMsg, cabinet/bed/etc. lines, 16 labels) had been overwritten by the
+          rebuilt chunk 2.  They are now re-encoded, appended to chunk 2 and the 44 literals remapped.
+  - v3.0/3.1  Battle text (chunk 456, HWRAM 0x06019000) and enemy/skill/combo/vehicle-attack names
+          (chunk 462 @ 0x06071B04) that did not fit in place are appended to chunk 456 (free space up to
+          PS4.EXE at 0x0601D000) and the literals in the battle code (chunk 457) / chunk 1 remapped.
+          Guild board texts (chunk 38 tail + word table) and CannotGetOffString (chunk 11) relocated.
+          v3.1 fixes v3.0 remapping overlay-local addresses in the wrong overlays (7/45).
+  - v3.2  Battle item-name lookup constant (Tornado Dagger offset, chunk 457 0x23538/0x29498: 0x2DD ->
+          0x330) so item names from ID $50 on line up with the US table in battle.
+  - 0.3.3  Battle code (chunk 457) pointers into the rebuilt menu-string block remapped (wrong technique/
+          skill/item names in battle); MACR light (list stride constants), "Alys Victory!", EXP column;
+          disc file repacked in order (13.7 MB instead of 22 MB).
+  - 0.3.4  25 one-line JP windows ("Alys cannot use" etc.) rewritten as one line (JP copies a fixed 21 bytes).
+  - 0.3.5  From a battle memory dump: chunk 462 (enemy/skill names) is loaded per battle to VDP2 0x25E6B66C
+          (over chunk 3's field graphics), the VRAM top and HWRAM below PS4.EXE are used/zeroed by the
+          battle, LWRAM 0x2C7420+ holds battle code decompressed from chunk 458 (LZSS, PS4.EXE stream
+          method 1; lzss1.py decodes/encodes it).  All battle text (chunk 456 strings as one contiguous
+          block, in order) and the long 462 names are appended to chunk 462; pointers remapped in 457, 1
+          and inside the decompressed 458.  Title-casing limited to all-caps name tables ("HP" kept).
+          "[item] give up." / "Want to discard?" prompts restructured to the JP two-part layout.
+  - 0.3.6  PS4.EXE patched (now part of the patch): the battle set-up copied chunk 462 from its VDP1 staging
+          copy with a hard-coded 0x99B0 length; it now loads chunk 462 from CD with its real size.
+          VDP2 above 0x25E7E000 is scratch for the game, so chunk 3 must stay under 124928 bytes: the item
+          LOOK descriptions (InventoryDescriptions2) moved to the end of chunk 6 (LWRAM field data).
+          Verified in a battle: enemy names, technique/skill/item lists, macro menu, "Alys Victory!",
+          "Alys retreated!", item LOOK window with "HP".
+  Verified in Ymir (v3.0/v3.2): title, prologue, save screen, menu/status/item, New Game intro through
+  Piata (house talk, overworld talk, narration), the two-line "Oops! I wandered around..." message,
+  "There's nothing interesting here.", NPC talk, Alys rejoin scene.
+  NOTE for testing: Ymir's reset (Ctrl+R) keeps work RAM, so starting a New Game right after loading a
+  save replays stale event flags (you may get the Dark Force nightmare scene first). Reload the disc
+  image or power-cycle before judging the intro.  NOT yet verified: a battle
+  (enemy names / battle messages), shops, guild board.  If a battle shows garbage or hangs, the
+  suspects are the chunk 456/462 relocations in strings_patch.py (set BASEN to {} to disable).
+  Known: item names after Tornado Dagger may be off by one in menus (ItemName_TorndDagger constant).
+
+STATUS (Dec 24, 2026): v1.6 - all reported PS II bugs fixed. USE PS2_English_v1.6.ssp.
+  v1.3  Battle crash fixed. Seven script "redirects" (0x473fa, 0x47c3e, 0x48712, 0x48e66, 0x495d2,
+        0x4ce2e, 0x1a90e) were not literal-pool entries; rewriting them corrupted battle code. The
+        builder now only redirects true literal-pool entries (one site, 0x18D88). Battles confirmed working.
+  v1.5  Meseta symbols: the three katakana in the status window label (JP 0x15678) replaced by "MST".
+        (Copying the whole US window block past 0x15450 breaks the HP/TP windows - do not extend it.)
+  v1.6  Name-entry blink glyph: the field blinked an "s" because the JP sprite tile 0x553 lands on 's'
+        in the US font. EXE literal at 0x52E8 changed to 0x855F, the tile the US ROM uses. The field
+        now blinks "?" exactly like the Genesis US version (and the JP original).
+  Known, inherited from the JP disc (verified on the original): the name box overlaps the bottom border
+  of the status window. Cosmetic; parked.
+  Next milestone: Phantasy Star IV.
+
+STATUS (Dec 23, 2026, 9:45pm): v1.2 - name entry fixed. New Game works end to end into the opening:
+  "Well, then, let's begin the game!", the nightmare, the Paseo bedroom narration (the long merged speech
+  flows past the old 255-byte split), and the entered name is substituted in the text.
+  Name entry: the JP routine (EXE 0x4C90-0x5020) was reconstanted for the US 17x4 grid (width 19->17,
+  cells 114->68, right-edge default 95->51, cursor Y row*24+0xB0, cursor X col*8+0x100) and the embedded
+  grid table at EXE 0x19ADC replaced by the US one. Use PS2_English_v1.2.ssp.
+
+Earlier that evening: v1.1 - NEW APPROACH, "JP base + English transplant".
+The earlier US-ROM builds (v0.x) ran but had garbled overworld/battles because the JP code expects
+JP-format data. v1.1 keeps the JP ROM and transplants only the English text:
+  verified in Ymir: save-data check message, NEW GAME / CONTINUE / ERASE GAME menu, the attract-demo
+  dialogue ("Those scoundrels blew up everyone's houses..."), naming screen prompt and grid, all English.
+  Untested beyond that: in-game dialogue flow, battles, shops (expected OK since all data is JP-native).
+
+Files: PS2_English_v1.2.ssp (use this), tools\build_ps2_jpbase.py (the builder), tools\align_dialogs.py.
+The v0.x files and tools\build_ps2.py are kept for reference only.
+
+How v1.1 is built (tools\build_ps2_jpbase.py)
+---------------------------------------------
+- Font: US compressed font (3501 B) over the JP font at 0x26800.
+- Character code table, item/technique/enemy NAMES, fixed window text (JP 0x13908-0x15450 <- US +0x200),
+  and the small string block at 0x188D2: same-size overwrites.
+- Dialog script: all 26 US blocks rebuilt with 16-BIT strides (US split long speeches into 255-byte
+  pieces; they are merged back by tools\align_dialogs.py so JP dialog IDs line up), placed in the dead
+  68K code area at 0x2000-0xCD21, each block 4-byte aligned (mov.w from an odd address silently reads
+  the wrong word; that cost an hour). EXE: the stride loop at 0x18DEC/0x18DF0 patched byte->word,
+  and 8 pointers into the script redirected.
+- The image cannot grow past 768 KB: LWRAM 0x2C0000-0x2EFFFF is the Saturn side's work RAM.
+
+Files
+-----
+PS2.EXE               patched Saturn executable (same size as the original, 422,832 bytes)
+PS2\PS2IMAGE.BIN      US Phantasy Star II (Rev A) ROM with the raw Japanese tile blocks
+                      copied into the unused 68K code area at offset 0x1000 (786,432 bytes)
+PS2_English_v0.6.ssp  the patch for Sega Saturn Patcher (load it with "+ Game Patch (SSP)",
+                      then Build Image). Older v0.x patches are superseded.
+ps2_build_report.txt  every pointer that was moved and why
+
+How the port works (what we learned)
+------------------------------------
+- PS2.EXE is a static recompilation of the 68K game to SH-2. The Genesis ROM (PS2IMAGE.BIN)
+  is loaded to LWRAM 0x00200000 and used as DATA only (graphics, text, tables). The 68K code
+  in the ROM is never executed, so the first 0x12900 bytes of the ROM image are free space.
+- The EXE holds ~160 absolute pointers into the ROM copy. Swapping the JP ROM for the US ROM
+  means relocating every one of them to where the same data lives in the US ROM
+  (tools\build_ps2.py does this; tools\make_ssp.py packages the result as an .ssp).
+- The US ROM compresses two tile blocks the JP ROM stores raw. Those raw JP blocks are
+  copied into the free area of the image and the tile table at EXE 0x2d600 points at them.
+  Every copied block keeps its original alignment (mod 16).
+- Sega Saturn Patcher's rebuilt images are fine (a no-change rebuild boots PS II).
+
+Rules learned the hard way
+--------------------------
+- Never add a file to a game folder and never change a file's size: keep every replaced
+  file byte-for-byte the same length as the original.
+- Not every 4-byte value that looks like a ROM address is a pointer. Nine such false
+  positives (a ROM-end mask 0x0023FFFF, entries of 16-bit jump/data tables, a pitch table,
+  the BGM_9428.ADP stream size, and one that overlapped a 'bra' opcode) made the game bail
+  out to the CD player. They are listed in NOT_POINTERS in tools\build_ps2.py. If a future
+  build bails to the CD player again, check the non-literal sites first.
+- .ssp files are plain zips: <file>._DFR = BSDIFF40 patch against the original file,
+  changes.md5 = md5 of the ORIGINAL files, plus ip.bin / driveOrder.txt / meta.txt.
+  make_ssp.py builds them, so no drag-and-drop into the patcher is needed any more.
+
+Next
+----
+1. Play further in PS II: check the name-entry grid cursor (sprite), the Paseo map tiles,
+   the menu windows, a battle, and saving.
+2. Same process for PS III and PS IV (Genesis) and PS I (Master System: PS1.EXE loads the
+   SMS ROM; the US/EU Rev 3 .sms is in roms_us).
+3. Translate the collection's own shell (walk-speed prompt, PS I kana prompt).
+4. Delete the stale english_build\PS2\PS2TILES.BIN by hand (no longer used).
+
+0.3.7 (Dec 24)
+- TALK-command tree (tree 18): $F4 takes two bytes there (portrait, side); the second byte was being read as text.
+  Fixes "pirth Valley", "reh...Zio.", the duplicate Alys portrait on the world map and every other TALK line.
+- Runtime-inserted numbers (inn price, shop sell price) now render: JP digit codes 0x51-0x5A reserved as digit glyphs.
+- Level-up "Technique <name>" no longer gets a stray tile appended ("Tsu8").
+- ps4/qa_trees.py: checks every slot of all 26 trees against the Japanese control codes.
+
+0.3.8 (Dec 24)
+- Root cause of "wrong dialogue" (Zema statues saying a villager line instead of Chaz's "They've been
+  turned into stone!"): 48 of the two-byte kanji codes had a low byte of F0-FF. The game counts messages
+  by scanning for raw $FF bytes and the $FA event jumps are relative skips over $FF terminators, so a
+  code like E0FF split a message in two and every jump after it landed one message early. The Japanese
+  kanji table never uses those low bytes; now neither does ours. Likely also behind earlier
+  "skipped dialogue" reports. Build now asserts no stray $FF in any tree.
+
+0.3.9 (Dec 24)
+- Level-up stat lines read "Mental 1s UP" / "Max 3 is UP": the JP code drops the number at the first blank
+  cell (US code skips to the gap after "is"). Inner spaces now use an invisible tile so the first real
+  blank is the number column: "Mental is 1 UP", "Max HP is  3 UP".
+- Verified in Ymir on 0.3.8: TALK scene (Birth Valley), Zema statue -> Chaz "They've been turned into stone!",
+  full Holt cutscene through to the exit, EXP/meseta lines, three random battles, level-up.
+
+0.4.0 - 0.4.4 (Dec 24) PHANTASY STAR III
+----------------------------------------
+Same approach as PS II: the Japanese PS3IMAGE.BIN (Genesis ROM used as data) and PS3.EXE
+(SH-2 recompile of the Japanese 68000 game) stay; the US text, fonts and tables are
+transplanted in. Build: ps3\build_ps3.py (writes ps3\out\PS3.EXE and PS3IMAGE.BIN), then
+tools\make_ssp_all.py. Sources: ps3\us.md (US ROM), ps3\jp.md (JP image), ps3\PS3.EXE,
+lory1990's US disassembly (ps3.asm).
+- GameScript: the whole US script block is copied to the JP script address; the 481
+  script-offset reference sites (NPC tables, code immediates in the EXE) are remapped by
+  aligning JP and US entries (align.py). GameScript2 (endings) and the "transmission"
+  strings included.
+- Battle / shop / church / inn / save messages: US block relocated to free image space
+  (0x68000), 137 EXE pointers remapped one by one (textpatch.py has the JP->US table).
+- Menus and status windows (image 0x1F6C4 region): US block written in place, 26
+  pointers remapped with the window structures aligned.
+- Item names (173), technique names (24), enemy names (181) and the 18 starting
+  character names: tables transplanted, record offsets patched.
+- EXE-resident Japanese strings relocated to the image and the EXE pointers patched:
+  title "PRESS START BUTTON", Body/R-Hand/L-Hand, Megido/Grantz, the Saturn-only 4-slot
+  save messages (Saved/Erase?/Erased for slots 3-4, "3." / "4."), marriage choices,
+  and the opening crawl (the EXE held a copy of the 68K crawl table; it now points at
+  the US table+lines in the image).
+- Font: the JP code draws window frames and the HP/TP/LV letters with tiles 0x20-0x2F,
+  where the US font keeps ASCII punctuation. The build uses a hybrid font (JP glyphs at
+  0x1F-0x2F, US punctuation moved to 0x90-0x9F) and translates every transplanted US
+  text byte accordingly; spaces become tile 0x90 (opaque), because the Saturn-side
+  window sizer stops measuring at bytes below 0x20.
+- Known gaps: the Japanese title-screen logo art is unchanged (graphics, not text); the
+  debug-menu strings are still Japanese; battles not yet verified in Ymir.
+Verified in Ymir (0.4.2/0.4.3): intro crawl, title, "Checking saved games", "No game saved
+in position 1.", message speed window, Landen NPC dialogue, main menu, Item list
+(Boots/Garment), Stats screen labels, window frames.
+
+0.5.0 - 0.5.4  PHANTASY STAR I
+------------------------------
+Method: Japanese ROM kept (PS1\PS.COM); US English text, font, names and menus transplanted into it.
+
+0.5.0  First build. Do not use: intro text is garbage.
+0.5.1  Test build, same problem.
+0.5.2  Messages moved to a new bank 32 (PS.COM grows from 512 KB to 528 KB). PS1.EXE patched: two small
+       changes so the Saturn code no longer overwrites the script. US menus and intro box added.
+0.5.3  Apostrophe glyph, equipment names, status labels, A-Z name entry screen, Hapsby destinations.
+0.5.4  Messages shown in a newly opened or scrolled window came from the wrong bank (save prompts). Fixed.
+
+Why PS1.EXE had to change: at start-up the Saturn code fills ROM bank 12 with C9 bytes, and then edits the
+Japanese dialogue (hiragana: replaces the whole script; katakana: changes a few bytes). Both damaged the
+English text. The hiragana/katakana question still appears, in Japanese. Either answer now works.
+
+Tested in Ymir (0.5.4): intro, status, save, name entry, load, two shops, one townsperson, overworld,
+a lost battle and game over.
+Not tested yet: winning a battle, magic, item use, dungeons, other party members, vehicles, Hapsby, ending,
+real Saturn hardware.

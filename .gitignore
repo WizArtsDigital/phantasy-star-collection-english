@@ -1,0 +1,25 @@
+# Sega's files, and anything built or extracted from them, never go in the repo
+/disc/
+/disc_image/
+/roms_us/
+/bios/
+/external/
+/out/
+*.sms
+*.md5
+*.bin
+*.BIN
+*.EXE
+*.COM
+*.cue
+*.iso
+*.chd
+*.ssp
+*.md
+!README.md
+us_text.json
+strings.json
+jp_msgs.json
+*dialogue_dump*
+__pycache__/
+*.pyc

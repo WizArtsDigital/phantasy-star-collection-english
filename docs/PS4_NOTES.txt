@@ -1,0 +1,59 @@
+Phantasy Star IV on the Saturn disc - what is known (Dec 24, 2026)
+==================================================================
+
+Disc layout
+-----------
+PS4.EXE (198 KB)      resident kernel: CD streaming (GFS), backup RAM, sound driver, overlay loader.
+PS4\PS4BIND.BIN       12 MB, 465 chunks. PS4BIND.IDX = 465 pairs of big-endian longs (sector, byte size).
+PS4\B2.BIN F3.BIN S1.BIN V1.BIN   four fixed overlays loaded outside the bind file.
+
+Chunk kinds
+-----------
+- Chunks 0-2, 5-77: SH-2 code overlays (statically recompiled 68K code, same style as PS2.EXE).
+- The rest: per-map data bundles. A bundle is loaded whole to LWRAM 0x002D8000. It starts with a
+  resource table: entries of [id][0x10][00 2d xx xx] = absolute LWRAM address of each resource.
+  About 1.6 MB of the US ROM appears verbatim inside these bundles (tiles, palettes, maps), the
+  same data copied into every bundle that needs it - that is why 3 MB became 12 MB.
+
+Dialogue
+--------
+US ROM: standard Kosinski streams. 45 dialogue streams at 0x1DE278-0x1FD7A0 (really 0x1DF5CA
+onward; the first two are something else), plus 4 streams of short strings at 0x2F114E-0x2F3AAE
+(those 4 also exist byte-identical on the Saturn disc in chunk 6, so they are not language text).
+US text codes: 00 space, 01-1A A-Z, 1B-34 a-z, 35 !, 36 ', 37 , (comma), 3A . , 3B ?, FC newline,
+FD page break, FF end of message, F4 xx portrait, FA xx yy conditional (flag, variant number).
+Decoder: kos2.py (Kosinski: 16-bit LE descriptors LSB first, eagerly reloaded; inline count = 2 bits+2,
+full count = low 3 bits + 2, 3-byte form count = byte+1, 0 = end, 1 = reload).
+Dump of the whole US script: us_dialogue_dump.txt.
+
+JP (Saturn): 29 distinct Kosinski dialogue streams, each embedded in every map bundle that uses it
+(14 of them are also collected in chunk 2). In a bundle the stream is the LAST resource, preceded by
+three palettes and "ff ff"; the resource table points at it with a [00 2e xx xx] entry.
+JP codes: 1-byte kana/latin 0x00-0xAF, 0xB0-0xDF punctuation, E0xx-E4xx 2-byte kanji, F4 xx portrait,
+FC newline, FD page, FF end. Message granularity differs from the US (JP: ~17 FF per cutscene stream).
+
+Plan
+----
+1. Get the character tables and font locations from the PS IV disassembly (builds JP and US).
+2. Map US messages onto JP message slots stream by stream.
+3. Find the Saturn text renderer (SH-2 overlay) and its decompression buffer size.
+4. Replace the JP font tiles with the US font, re-encode the US script into the JP code space,
+   re-Kosinski it, and rewrite the bundles (the IDX allows a bundle to grow or move to the end of
+   PS4BIND.BIN).
+
+Update Dec 24, 2026 (v3.2) - what the builder does now
+-------------------------------------------------------
+See english_build\README.txt for the version history. Key facts learned since the plan above:
+- JP text renderer (RunText): auto-wraps after 16 cells and does NOT skip a following $FC (the US code
+  does, at 32 chars). encode_msg() drops a $FC that follows a line of exactly 16 pair-cells (450 msgs).
+- Chunk 2 = 14 event trees + 656 bytes of raw dialogue-font strings (WinTiles_PlayerNothingMsg ..
+  loc_1FEAC8), referenced by 44 literals in chunk 1. tail2.py parses both asm blocks; build_ps4.py
+  re-encodes and appends them after the rebuilt trees.
+- Load bases: chunk 1 0x06052000, 2 VDP2 0x25E54000, 3 VDP2 0x25E5F800, 4 VDP2 0x25E11000, 5 0x060C8000,
+  6 LWRAM 0x2C0000, overlays 7-77 all at 0x060D0000 (slot >= 30148 bytes), 456 (battle text) 0x06019000,
+  457 (battle code) LWRAM 0x200000, 462 (enemy/skill names) 0x06071B04, map bundles LWRAM 0x2D8000.
+  Because overlays 7-77 share a base, a literal must only be remapped inside its own overlay.
+- Battle strings that grew: appended to chunk 456 (free up to PS4.EXE at 0x0601D000, 3203 bytes used of
+  4768), literals in 457/1 remapped. Guild texts: chunk 38 tail + word table at 0xF04 rebuilt.
+- Battle item names from ID $50 use a constant offset into InventoryNames: patched 0x2DD -> 0x330.
+Not yet seen running: a battle, a shop, the guild board. Next: PS III, PS I (same disc tools).
