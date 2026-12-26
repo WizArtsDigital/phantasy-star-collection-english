@@ -93,27 +93,27 @@ log(f'dialogue {pos-0x835c} bytes, word table at {WORDTAB:#x}, words end {wp:#x}
 READ=0x3370; assert rom[READ:READ+3]==b'\x7e\xfe\x58'
 DRAWLETTER=0x34fd; assert rom[DRAWLETTER:DRAWLETTER+4]==b'\xf3\xc5\xd5\xcf'
 HOOK=0x000f; assert rom[HOOK:HOOK+0x29]==b'\xff'*0x29
+TAIL=0x3545; assert rom[TAIL:TAIL+12]==bytes.fromhex('79b7c45135114e7d010112c9')     # end of _DrawLetter: wrap to the next line
 h=bytearray()
-h+=b'\x7e'                      # ld a,(hl)
-h+=b'\xfe\x80'                  # cp $80
-h+=b'\x30\x05'                  # jr nc,.dict
-h+=b'\xfe\x58'                  # cp $58
+# The line is 18 letters. _DrawLetter wraps by itself only when it sees an ordinary letter coming next, so a line that is
+# full (b=0) next to a dictionary word has to be wrapped here.
+h+=b'\x78\xb7\x20\x08'          # ld a,b; or a; jr nz,.go
+h+=b'\x7e\xc6\x80\xfe\xd3'      # ld a,(hl); add a,$80; cp $d3   (carry: letter, insert or dictionary word)
+h+=b'\xdc'+struct.pack('<H',TAIL)      # call c,TAIL
+# .go
+h+=b'\x7e\x87\x38\x06'          # ld a,(hl); add a,a; jr c,.dict
+h+=b'\x7e\xfe\x58'              # ld a,(hl); cp $58
 h+=b'\xc3'+struct.pack('<H',READ+3)   # jp _ReadData+3
 # .dict
-h+=b'\xe5'                      # push hl
-h+=b'\xd6\x80'                  # sub $80
-h+=b'\x87'                      # add a,a
-h+=b'\x6f'                      # ld l,a
+h+=b'\xe5\x6f'                  # push hl; ld l,a
 h+=b'\x26'+bytes([WORDTAB>>8])  # ld h,>WORDTAB
 h+=b'\x7e\x23\x66\x6f'          # ld a,(hl); inc hl; ld h,(hl); ld l,a
 loop=len(h)
-h+=b'\x7e'                      # ld a,(hl)
-h+=b'\xfe\xff'                  # cp $ff
-h+=b'\x28\x05'                  # jr z,.done
 h+=b'\xcd'+struct.pack('<H',DRAWLETTER)  # call _DrawLetter
-h+=b'\x18'+bytes([(loop-(len(h)+2))&0xff])  # jr .loop
+h+=b'\x7e\x3c'                  # ld a,(hl); inc a
+h+=b'\x20'+bytes([(loop-(len(h)+2))&0xff])  # jr nz,.loop
 h+=b'\xe1\x23'                  # pop hl; inc hl
-h+=b'\xc3'+struct.pack('<H',READ)        # jp _ReadData
+h+=b'\x18'+bytes([(0-(len(h)+2))&0xff])     # jr HOOK
 assert len(h)<=0x29, len(h)
 rom[HOOK:HOOK+len(h)]=h
 rom[READ:READ+3]=b'\xc3'+struct.pack('<H',HOOK)
@@ -247,10 +247,17 @@ BW,RC=0x3b8c,0x3bb5
 assert rom[BW:BW+14]==bytes.fromhex('3e1b32ffffcd9a3b3e0232ffffc9'),rom[BW:BW+14].hex()
 assert rom[RC:RC+6]==bytes.fromhex('3e1b32fffff3')
 def wrap(target,fix): return bytes.fromhex('3affff f5 3e1b 32ffff cd')+struct.pack('<H',target)+b'\xf1\xc3'+struct.pack('<H',fix)
-V=NT+len(enc); W=V+16; FX=W+16                    # free tail of the old kana tilemap (bank 1, always mapped)
-code=wrap(0x3b9a,FX)+wrap(RC+5,FX)+bytes([0xFE,MBANK,0x28,0x02,0x3E,0x02,0x32,0xFF,0xFF,0xC9])
-assert len(code)==42 and V+42<=NV
-rom[V:V+42]=code
+V=NT+len(enc); W=V+16; FX=W+13                    # free tail of the old kana tilemap (bank 1, always mapped)
+code=wrap(0x3b9a,FX)+wrap(RC+5,FX)[:-3]+bytes([0xFE,MBANK,0x28,0x02,0x3E,0x02,0xBF,0x32,0xFF,0xFF,0xC9])   # cp a: callers (the money display) need carry clear
+assert len(code)==40
+rom[V:V+40]=code
+# the closing lines of the ending are 25 letters wide: start them two columns further left than other story text
+S=V+40
+import re as _re
+calls=[x.start() for x in _re.finditer(b'\\xcd\\xb0\\x34',bytes(rom[0x47c0:0x4900]))]; cs=0x47c0+calls[-1]
+assert rom[0x34b5]==0x11 and rom[0x34b8]==0x01 and S+11<=NV
+de=struct.unpack('<H',rom[0x34b6:0x34b8])[0]-4
+rom[S:S+11]=bytes([0x3E,MBANK,0x32,0xFF,0xFF])+b'\x11'+struct.pack('<H',de)+b'\xc3\xb8\x34'; rom[cs+1:cs+3]=struct.pack('<H',S); log('ending text call at',hex(cs),[hex(0x47c0+c) for c in calls])
 rom[BW:BW+3]=b'\xc3'+struct.pack('<H',V); rom[RC:RC+3]=b'\xc3'+struct.pack('<H',W)
 log(f'name entry screen: tilemap {len(enc)} of {NV-NT} bytes')
 if __name__=='__main__' and '-v' in sys.argv:

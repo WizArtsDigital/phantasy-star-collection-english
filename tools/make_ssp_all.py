@@ -15,6 +15,7 @@ files = {
     "PS4\\PS4BIND.BIN._DFR": ("PS4/PS4BIND.BIN", "ps4/PS4BIND.BIN"),
     "PS4\\PS4BIND.IDX._DFR": ("PS4/PS4BIND.IDX", "ps4/PS4BIND.IDX"),
 }
+files.update({n + "._DFR": (n, "shell/" + n) for n in ("SELECT.BIN", "SELECT.OVR", "TITLE.BIN", "BU_DATA.BIN", "ILL_DATA.BIN", "ILL_DATA.IDX", "A.CPK", "B.CPK", "C.CPK", "D.CPK")})   # the collection's own screens, gallery and videos
 files = {k: (paths.DISC + a, paths.OUT + b) for k, (a, b) in files.items()}
 zin = zipfile.ZipFile(tpl)
 zout = zipfile.ZipFile(outp, "w", zipfile.ZIP_DEFLATED)

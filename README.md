@@ -2,7 +2,7 @@
 
 An English translation patch for *Sega Ages: Phantasy Star Collection*, the Japan-only Saturn release of Phantasy Star I-IV.
 
-**Current version: 0.5.4.** All four games have English text. The patch is still in testing.
+**Current version: 0.6.0.** All four games, the collection menus, the save screens and the TV commercials are in English. The patch is still in testing.
 
 ## How it works
 
@@ -10,14 +10,17 @@ The Japanese disc stays the base. The build puts the official US text, fonts, na
 
 ## Status
 
-| Game | Checked in the Ymir emulator | Still to check |
+| Part | Checked in the Ymir emulator | Still to check |
 | --- | --- | --- |
-| Phantasy Star I | Intro, menus, two shops, saving and loading, a lost battle | Winning a battle, magic, items, dungeons, other party members, vehicles, ending |
-| Phantasy Star II | New Game through the opening, name entry, battles | Longer play |
-| Phantasy Star III | Opening, menus, town dialogue, save checks | Battles, longer play |
-| Phantasy Star IV | Opening through the Holt cutscene, menus, battles, level-up | The 0.3.9 level-up line fix, shops, longer play |
+| Collection menus | Menus, options, save-memory screens, gallery, all four commercials | "Memory not formatted" screens |
+| Phantasy Star I | All townspeople and event scenes, shops, hospital, church, battles, magic, items, dungeon, one vehicle, ending | A full playthrough |
+| Phantasy Star II | 101 of 119 maps, shops, services, status and equipment screens, battles, level-up, story scenes | The ending, poison/sleep/paralysis icons, a full playthrough |
+| Phantasy Star III | 278 scenes, battles, shops, inn, save, marriage, all four endings | Techniques, technique shop, church, a full playthrough |
+| Phantasy Star IV | All 351 maps, shops, inns, battles, defeat, level-up, save slots | The ending, a full playthrough |
 
-Not tested on a real Saturn. Still in Japanese: the hiragana/katakana question before Phantasy Star I (either answer works), the Phantasy Star III title logo and its debug menu.
+These checks jumped straight to each place. Nobody has played any of the games from start to finish yet, and nothing has been tested on a real Saturn.
+
+Still in Japanese: 128 black-and-white pages in the Phantasy Star IV gallery (magazine profiles, a manga, storyboards), and the spoken words in the commercials. On-screen text in the commercials has English captions.
 
 `CHANGES.txt` has the full history and technical notes.
 
@@ -38,19 +41,19 @@ git clone https://github.com/lory90/ps3disasm external/ps3disasm
 git clone https://github.com/lory90/ps4disasm external/ps4disasm
 ```
 
-You also need Python 3 and one package: `pip install bsdiff4`. (`tools/sh2dis.py`, used only for research, also needs `capstone`.)
+You also need Python 3 and these packages: `pip install bsdiff4 numpy pillow scipy`. The video captions also need `ffmpeg`. (`tools/sh2dis.py`, used only for research, also needs `capstone`.)
 
 The Phantasy Star I build was tested with psrp commit `27ff4fc`.
 
 ## Build
 
 ```
-python build_all.py path/to/PSC_English_0.5.4.ssp
+python build_all.py path/to/PSC_English_0.6.0.ssp
 ```
 
 This checks your files, builds all four games into `out/`, and packages `out/PSC_English.ssp`. The `.ssp` you pass in is a template. Any earlier patch for this disc works. Leave it out to build without packaging.
 
-The build also tells you which files are the same as the tested 0.5.4 release.
+The build also tells you which files are the same as the tested 0.6.0 release.
 
 To make a disc: open the original disc image in Sega Saturn Patcher, add the `.ssp` with *+ Game Patch*, then click *Build Image*.
 
@@ -59,6 +62,8 @@ To make a disc: open the original disc image in Sega Saturn Patcher, add the `.s
 | Folder | What's in it |
 | --- | --- |
 | `ps1/`, `ps3/`, `ps4/` | The builders for those games |
+| `shell/` | The collection menus, gallery and videos, plus the fonts they use |
+| `qa/` | The test rig |
 | `tools/` | The Phantasy Star II builder, the patch packager and research tools |
 | `docs/` | Notes on the Phantasy Star IV disc format |
 

@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+import socket,sys
+s=socket.socket(socket.AF_UNIX); s.connect('/tmp/rig_%s.sock'%sys.argv[1]); f=s.makefile('rw'); f.write(' '.join(sys.argv[2:])+'\n'); f.flush(); print(f.read().strip())

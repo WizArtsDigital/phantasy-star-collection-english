@@ -193,6 +193,24 @@ def apply(exe,img,US,JP,log):
         old=bytes([k+2,0x13,0xe8,4*k,0x1f,0x21,0x25,0xe4,4*k,0xfc])
         i=exe.find(old); assert i>0
         exe[i:i+10]=bytes([0x31+k,0x9e,0xe8,4*k,0x90,0x4c,0x56,0xe4,4*k,0xfc])
+    k=tr(b'game in position 1 or 2?'); i=bytes(img).find(k); assert i>0; img[i:i+len(k)]=tr(b'game in which position?').ljust(len(k),b'\x90')   # the Saturn version has four
+    # ---------- 8. hidden debug menu (image 0x3e4d0-0x3ea13): same cells, same length ----------
+    from jpdec import dec
+    WORDS=[('ワールドマョプ','WORLD'),('サテライト','MOON'),('!ダンジュン','!CAVE'),('ダンジュン','CAVE'),('ツーロ','PASS'),('キォョスル','CASTLE'),('タウン','TOWN'),('ビレョツジ','VILLAGE'),('シュョプ','SHOP')]
+    FIX={0x3e4d0:'TEXT TABLE',0x3e4dc:'BLOCK TABLE',0x3e4e8:'COMINGSOON',0x3e4f3:'BLOCK SET SELECT',0x3e9e4:'BLOCK SET TABLE',0x3e9f5:'ICE'[:2],0x3e9f8:'PLA',0x3e9fc:'A',0x3ea00:'B',0x3ea04:'C',0x3ea08:'D',0x3ea0c:'E',0x3ea10:'F'}
+    a=0x3e4d0; nd=0
+    while a<0x3ea14:
+        e=img.index(0xfc,a); d=dec(bytes(img[a:e])).replace('[00]',' '); t=FIX.get(a)
+        if t is None:
+            j,w=next(x for x in WORDS if d.startswith(x[0])); num=d[len(j):].strip(); t=(w+' '*8)[:max(len(w)+1,8)]+num
+        assert len(t)<=e-a,(hex(a),t); img[a:e]=menu_text(t).ljust(e-a,b'\0') if '!' not in t else b'\x16'+menu_text(t[1:]).ljust(e-a-1,b'\0'); a=e+1; nd+=1
+    log(f'debug menu: {nd} strings')
+    # ---------- 9. title logo: "Generations of Doom" art over the Japanese subtitle (packed at 0xB5F20) ----------
+    import nem3
+    p=nem3.enc(US[0x68000:0x68C00]); assert len(p)<=1071 and nem3.dec(p)[0]==US[0x68000:0x68C00]
+    img[0xB5F20:0xB5F20+1071]=p.ljust(1071,b'\0')
+    for buf,o in ((exe,0x6fc8),(img,0x66c)):
+        assert buf[o:o+4]==bytes([1,2,3,4]); buf[o:o+96]=US[0x666:0x6c6]
     # marriage choices: self-relative 3-entry table + 3 strings
     a=put(US[0x17ea6:0x17eac]+tr(US[0x17eac:0x17f1e])); remap32(exe,EXE+0x81658,IMG+a,1,'marriage')
     # intro crawl: self-relative table (+credits table) + crawl lines; the EXE keeps table-2 in a literal

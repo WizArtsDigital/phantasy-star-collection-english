@@ -58,12 +58,20 @@ def apply(final, ents, bind_orig, DISC, encode_dia, log=print):
                 ub+=win_text(part)+jb[-1:]
             ub=bytes(ub)
         if lab=='loc_2AE1AE': ub=ub.replace(b'\xfc',b'\xfb\xfb')   # buy/sell: JP uses FB FB between the two
+        if lab=='loc_2A9F1A': ub=win_text(' - erase')+b'\xfc'+win_text('this file?')+b'\xfe'      # follows '1:LV 1' in the same window
         if lab=='TitleText': ub=b'\xff'.join(us_text(l) for l in TITLE1)+b'\xff'
         if lab=='TitleText2': ub=b'\xff'.join(us_text(l) for l in TITLE2)+b'\xff'*(46-len(TITLE2)+1)
         if kind=='dia':
             from pairs import titlecase_codes
             if not lab.startswith('TitleText'): ub=titlecase_codes(ub)
             ub=encode_dia(ub)
+        if not hits and jb.count(b'\xff')>1:
+            # several messages under one label, with alignment bytes between them: place each one by itself
+            js=[x+b'\xff' for x in jb.split(b'\xff')[:-1]]; us_=[x+b'\xff' for x in ub.split(b'\xff')[:-1]]; p=bind_orig.find(js[0]); assert p>=0 and bind_orig.find(js[0],p+1)<0,lab
+            for k,(a,b) in enumerate(zip(js,us_)):
+                q=bind_orig.find(a,p); assert 0<=q-p<=1 or k==0 and q==p,(lab,k,q-p); p=q+len(a)
+                if a!=b: L.append((lab+('#%d'%k if k else ''),line,a,b,[(q,bisect.bisect_right(starts,q)-1)]))
+            log('split into separate messages:',lab); continue
         L.append((lab,line,jb,ub,[(h,bisect.bisect_right(starts,h)-1) for h in hits]))
     blockchunk={}
     for lab,line,jb,ub,cand in L:
@@ -200,7 +208,7 @@ def apply(final, ents, bind_orig, DISC, encode_dia, log=print):
     for lab,(olda,off) in new456.items(): greloc.setdefault(456,{})[olda]=a456+off
     stats[('block',456)]=len(rows)
     for n,rel,jb,ub,lab in located:
-        if n==N or n==38 or n==456: continue
+        if n==N or n==38 or n==456 or lab.startswith(('Ippo','GakiChan')): continue
         o,s=ents[n]
         if bytes(final[o+rel:o+rel+len(jb)])!=jb: stats[('mismatch',n)]+=1; continue
         if len(ub)<=len(jb):
@@ -284,6 +292,7 @@ def apply(final, ents, bind_orig, DISC, encode_dia, log=print):
     assert bytes(final[o+0x2a500:o+0x2a504])==b'\x00\x00\xe6\xad'
     final[o+0x2a500:o+0x2a504]=b'\x00\x00\xe6\x80'
     log('level-up tech name trailing tile patched')
+    c6=bytearray(final[o6:o6+s6])     # take it now: with the in-place strings and every pointer remap applied above
     newc6=bytes(c6)+bytes(tail)
     cnt=0
     def remap6_buf(buf):

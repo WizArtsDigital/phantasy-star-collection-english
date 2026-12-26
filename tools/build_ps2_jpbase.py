@@ -44,7 +44,7 @@ for i in range(63):    # techniques: 8-byte entries, 5-byte name
     img[0x13368 + 8 * i:0x13368 + 8 * i + 5] = us[0x13568 + 8 * i:0x13568 + 8 * i + 5]
 print("  ... (63 technique names)")
 copy(0x17596, 0x1779e, 0x17a8c - 0x17596, "enemy names")
-copy(0x13908, 0x13b08, 0x15450 - 0x13908, "window contents")
+copy(0x13908, 0x13b08, 0x15400 - 0x13908, "window contents")   # the next template is 18 cells wide here, 20 in the US ROM: keep it
 copy(0x15678, 0x15880, 3, "MST money label")   # the rest of that window stays JP: its tile codes differ
 copy(0x188d2, 0x18ada, 0x108, "pre-table text block")
 
@@ -161,6 +161,35 @@ for exe_off, jp_off, us_off, n, what in (
     exe[exe_off:exe_off + n] = us[us_off:us_off + n]
     img[jp_off:jp_off + n] = us[us_off:us_off + n]
     print(f"  embedded table: {what}")
+
+# ---- status, equipment and battle labels that the game draws over its window templates
+SEP = {0xbe, 0xb9}; KEEP = {0x97, 0x98, 0x99, 0x9a, 0x9b, 0xb2, 0xb4, 0xb5, 0xa3, 0xa4, 0xa5, 0xa7, 0xa9, 0xab, 0xac, 0xae}
+n_t = 0                                            # JP 0x15448.. = US 0x15650..: same cells, words differ
+for x in range(0x15448, 0x15ab8):
+    j, u = jp[x], us[x + 0x208]
+    assert (j in SEP) == (u in SEP) or x < 0x15484, hex(x)
+    if j in SEP and u in SEP: continue
+    if 0x15678 <= x < 0x1567b or j in KEEP or j == u: continue           # numbers, HP/TP/LV/EXP cells and MST stay
+    img[x] = u if (0x27 <= u <= 0x40 or u == 0x26) else j; n_t += 1
+assert img[0x15b6c:0x15b70] == bytes.fromhex("492e512e"); img[0x15b6c:0x15b70] = b"\xb9" * 4      # shop list: plain border, like the US ROM
+print(f"window templates: {n_t} cells")
+JB = jp.index(bytes.fromhex("5b265b2636502c53"), 0x11200, 0x11400)
+UB = us.index(bytes.fromhex("26262626") + bytes(0x27 + ord(c) - 65 for c in "WHO"), 0x11300, 0x11600)
+b = bytearray(jp[JB:JB + 0x400])
+def cp(o, n): b[o:o + n] = us[UB + o:UB + o + n]
+cp(0, 8); cp(8, 16); cp(24, 8)                                           # WHO?  /  NEXT  /  ON?
+for o in (32, 44): b[o:o + 8] = bytes.fromhex("707174756e6f7273")        # dead and poisoned icons (HP / LV cells stay)
+assert b[56:62] == b"\xb9" * 6; b[56:68] = us[UB + 56:UB + 68]            # NEXT
+for i in range(8):                                                       # jobs: 9 accent cells + 9 letters here, 8 letters in the US ROM
+    b[68 + 18 * i:86 + 18 * i] = b"\x26" * 9 + us[UB + 68 + 8 * i:UB + 76 + 8 * i] + b"\x26"
+st = bytes(b).index(bytes.fromhex("b9b9323cb9b93e4fb9b97d798fb93a2e"))
+b[st:st + 16] = bytes.fromhex("70717475" "b9b96a6b" "b9b96c6d" "6e6f7273")  # dead, asleep, paralysed, poisoned
+us_heal = us.index(bytes.fromhex("262626262e45414c262626264d495353"), 0x11400, 0x11700)
+assert b[st + 20:st + 28] == bytes.fromhex("262626262c28422e"); b[st + 20:st + 36] = us[us_heal:us_heal + 16]
+XB = bytes(exe).index(jp[JB:JB + 0x90]); assert exe[XB + st:XB + st + 36] == jp[JB + st:JB + st + 36]
+for o, n in ((0, 68 + 18 * 8), (st, 36)):
+    exe[XB + o:XB + o + n] = b[o:o + n]; img[JB + o:JB + o + n] = b[o:o + n]
+print("status labels, jobs, Heal/miss: EXE", hex(XB), "image", hex(JB))
 
 assert len(img) == len(jp) and len(exe) == 422832
 open(paths.OUT+"ps2/PS2.EXE", "wb").write(exe)

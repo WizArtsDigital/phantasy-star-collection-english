@@ -1,3 +1,5 @@
+import os as _os, sys as _sys; _sys.path[:0]=[_os.path.dirname(_os.path.abspath(__file__)), _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),'tools')]
+import paths
 #!/usr/bin/env python3
 """Phantasy Star III (Saturn Collection) English build, JP-base approach (same idea as PS II).
 
@@ -9,8 +11,6 @@ We keep the JP image and transplant:
   * every reference to a script offset: NPC/code tables in the image (patched to the US value),
     16-bit literals in the EXE (JP offset -> offset of the aligned US entry)
 """
-import os as _os, sys as _sys; _sys.path[:0]=[_os.path.dirname(_os.path.abspath(__file__)), _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),'tools')]
-import paths
 import json, struct, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from align import align, US, JP, GS_US, GS_JP, US_END, JP_END
@@ -139,19 +139,35 @@ for t,users_ in lits.items():
         if near: struct.pack_into('>H',exe,t,gs2rel[v]); log(f'  gs2 literal at {t:#x}: {v:#x} -> {gs2rel[v]:#x}')
 
 # ---------------- transmission table pointer (self-relative table after the script) ----------------
-JP_REL=0x30E14; NEW_REL=GS_JP+(0x30C70-GS_US)
-cnt=0
-for i in range(0,len(exe)-3,2):
-    if struct.unpack('>I',exe[i:i+4])[0]==0x200000+JP_REL:
-        struct.pack_into('>I',exe,i,0x200000+NEW_REL); cnt+=1
-for i in range(0,len(img)-3,2):
-    if struct.unpack('>I',img[i:i+4])[0]==JP_REL:
-        struct.pack_into('>I',img,i,NEW_REL); cnt+=1
+NEW_REL=GS_JP+(0x30C70-GS_US); cnt=0
+for j,u in ((0x30E14,0x30C70),(0x30E2E,0x30C8E),(0x30E48,0x30CAC),(0x30E62,0x30CCA)):      # one table per ending
+    assert JP[j-2:j]==b'\xff\xff' and US[u-2:u]==b'\xff\xff' or j==0x30E14, hex(j)
+    for buf,base in ((exe,0x200000),(img,0)):
+        for i in range(0,len(buf)-3,2):
+            if struct.unpack('>I',buf[i:i+4])[0]==base+j: struct.pack_into('>I',buf,i,base+GS_JP+(u-GS_US)); cnt+=1
+assert cnt>=8,cnt
 log(f'transmission table pointer: {cnt} site(s) -> {NEW_REL:#x}')
+
+# ---------------- offset tables inside code (EXE copies + image) ----------------
+import tables_fix
+for s in sites:                       # undo the address-guess matches in the code area; the exact matcher redoes them
+    if s['src']=='dcw' and s['us']<0x20000 and s['jp'] is not None: img[s['jp']:s['jp']+2]=JP[s['jp']:s['jp']+2]
+    if s['src']=='dcw' and 0x33d00<=s['us'] and s['jp'] is not None and (s['us']<0x34f00 or s['jp'] in(0x3eea2,0x3eea4)): img[s['jp']:s['jp']+2]=JP[s['jp']:s['jp']+2]
+# map object lists: same records in both ROMs, shifted by 0x9A (0xA4 after the one record only the Japanese ROM has)
+n_obj=0
+for x in json.load(open(HERE+'/us_dcw_sites.json')):
+    if 0x33d00<x['us']<0x34f00:
+        q=x['us']+(0x9A if x['us']<0x34c7a else 0xA4); assert JP[q-6:q]==US[x['us']-6:x['us']],hex(x['us'])
+        struct.pack_into('>H',img,q,x['val']); n_obj+=1
+q=0x34d16; struct.pack_into('>H',img,q,map_off(struct.unpack('>H',JP[q:q+2])[0]))      # that extra record
+log(f'map object messages placed by position: {n_obj}')
+rep=tables_fix.run(open(paths.DISC+'PS3.EXE','rb').read(),JP,exe,img,US,JP,U,J,m,X_US,X_JP)
+code=[r for r in rep if r['us']<0x20000]
+assert all(r.get('exe_done') and r.get('img_done') for r in code),[r for r in code if not r.get('exe_done')]
+log(f"offset tables inside code: {len(code)} fixed in the EXE and the image; other multi-word tables in EXE: {[hex(r['us']) for r in rep if r['us']>=0x20000 and r.get('exe_done')]}")
 
 import textpatch
 textpatch.apply(exe,img,US,JP,log)
 
-os.makedirs(HERE+'/out',exist_ok=True)
 open(paths.OUT+'ps3/PS3.EXE','wb').write(exe); open(paths.OUT+'ps3/PS3IMAGE.BIN','wb').write(img)
 log('wrote out/PS3.EXE out/PS3IMAGE.BIN')

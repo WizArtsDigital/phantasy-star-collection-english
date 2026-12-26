@@ -1,6 +1,6 @@
 CHANGE HISTORY AND TECHNICAL NOTES
 ==================================
-Current version: 0.5.4 (all four games). Start with README.md.
+Current version: 0.6.0 (all four games and the collection shell). Start with README.md.
 This is the working log, oldest approach included, so older entries mention files and folders that are not
 in this repo. The 0.4.x and 0.5.x entries are at the end.
 
@@ -218,3 +218,16 @@ Tested in Ymir (0.5.4): intro, status, save, name entry, load, two shops, one to
 a lost battle and game over.
 Not tested yet: winning a battle, magic, item use, dungeons, other party members, vehicles, Hapsby, ending,
 real Saturn hardware.
+
+0.6.0 (Dec 26, 2026)
+  Collection: save-memory screens, menu buttons and prompts redrawn in English (SELECT, TITLE, BU_DATA).
+          Gallery: 10 profile pictures and the comic page translated. Commercials: English captions.
+  PS I:   Lines ending on a dictionary word at the 18th letter ran over the box. Fixed in the text hook.
+          Money was wrong (0 shown as 1535, 9999 as 9998): the page-restore helper left carry set.
+          Closing lines of the ending moved off the right edge.
+  PS II:  STRNG and EQP screens, job names, "WHO?", status icons and Heal/miss were still Japanese codes.
+          The window copy ran past its end and damaged the party list template.
+  PS III: Marriage reply, all four endings, transmissions and about 15 townspeople had missing or wrong text.
+          Title logo and debug menu in English.
+  PS IV:  Save-slot name, erase prompt, defeat line, inn line and yes/no boxes fixed.
+          "Disappearing sprites" was not reproduced: all 351 maps were compared with the Japanese disc.
