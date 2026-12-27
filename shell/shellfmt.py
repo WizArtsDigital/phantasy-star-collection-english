@@ -25,10 +25,14 @@ def put(buf,slot,raw):
     return len(c),n
 def pal(x):
     v=np.frombuffer(x[2:514],'>u2').astype(int); return np.stack([(v&31),(v>>5&31),(v>>10&31)],1)*255//31
+def cells(T,E):
+    """the 8x8 cells a map shows: entry bits 0-14 tile*2, bit 30 mirrors left-right, bit 31 upside down"""
+    E=np.asarray(E).astype('u4').reshape(-1); c=T[(E&0x7fff)//2].copy(); h=(E>>30&1)>0; v=E>>31>0
+    c[h]=c[h][:,:,::-1]; c[v]=c[v][:,::-1]; return c
 def get_screen(t,m):
-    w,h=struct.unpack('>HH',m[:4]); e=(np.frombuffer(m[4:4+4*w*h],'>u4')&0x7fff)//2
+    w,h=struct.unpack('>HH',m[:4]); e=np.frombuffer(m[4:4+4*w*h],'>u4')
     T=np.frombuffer(t[2:],'u1'); T=T[:len(T)//64*64].reshape(-1,8,8)
-    return T[e].reshape(h,w,8,8).swapaxes(1,2).reshape(h*8,w*8).copy()
+    return cells(T,e).reshape(h,w,8,8).swapaxes(1,2).reshape(h*8,w*8).copy()
 def make_screen(ix,t0,m0):
     """index image -> (tiles, map) with the original stream sizes"""
     h,w=ix.shape[0]//8,ix.shape[1]//8; b=ix.reshape(h,8,w,8).swapaxes(1,2).reshape(-1,64)

@@ -2,7 +2,7 @@
 
 An English translation patch for *Sega Ages: Phantasy Star Collection*, the Japan-only Saturn release of Phantasy Star I-IV.
 
-**Current version: 0.6.1.** All four games, the collection menus, the save screens and the TV commercials are in English. The patch is still in testing.
+**Current version: 0.6.2.** All four games, the collection menus, the save screens and the TV commercials are in English. The patch is still in testing.
 
 ## How it works
 
@@ -48,12 +48,12 @@ The Phantasy Star I build was tested with psrp commit `27ff4fc`.
 ## Build
 
 ```
-python build_all.py path/to/PSC_English_0.6.1.ssp
+python build_all.py path/to/PSC_English_0.6.2.ssp
 ```
 
 This checks your files, builds all four games into `out/`, and packages `out/PSC_English.ssp`. The `.ssp` you pass in is a template. Any earlier patch for this disc works. Leave it out to build without packaging.
 
-The build also tells you which files are the same as the tested 0.6.1 release.
+The build also tells you which files are the same as the tested 0.6.2 release.
 
 To make a disc: open the original disc image in Sega Saturn Patcher, add the `.ssp` with *+ Game Patch*, then click *Build Image*.
 

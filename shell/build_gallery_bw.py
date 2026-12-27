@@ -10,8 +10,8 @@ OUT=paths.OUT+'shell/'; G.B=bytearray(open(OUT+'ILL_DATA.BIN','rb').read()); G.V
 SIZE=len(G.B); LEV=6; PREV=os.environ.get('PSC_PREVIEW')          # a folder to save page previews in
 def bw(k):
     t=unpack(G.stream(k)); m=unpack(G.stream(k+1)); e=np.frombuffer(m[4:],'>u4').reshape(2,56,64)
-    E=np.concatenate([e[0],e[1]],1)[:,:80]; n=(E&0x7fff)//2; A=np.frombuffer(t[2:],'u1'); A=A[:len(A)//64*64].reshape(-1,8,8)
-    return t,m,E,A[n].swapaxes(1,2).reshape(448,640).copy()
+    E=np.concatenate([e[0],e[1]],1)[:,:80]; A=np.frombuffer(t[2:],'u1'); A=A[:len(A)//64*64].reshape(-1,8,8)
+    return t,m,E,cells(A,E).reshape(56,80,8,8).swapaxes(1,2).reshape(448,640).copy()
 def fit(text,w,h,top,face,centre,lo=7):
     """largest size at which the wrapped text fits its box"""
     d=ImageDraw.Draw(Image.new('L',(8,8)))
@@ -55,6 +55,13 @@ def footer(ix,tpl):
         y0=390 if name=='plate' else 0; v,x,y=find(ix[y0:] if y0 else ix[:48],p); y+=y0
         if v>.45: put(ix,(x+g[0],y+g[1],x+p.shape[1]+g[2],y+p.shape[0]+g[3]),fl,text,[])
         else: print('   no',name,round(v,2))
+def frame(old):
+    """profile pages: the black surround, and the white caption panels beside the scanned page"""
+    from scipy import ndimage as N
+    k=(old==33)|(old==0); k=np.pad(k,1,constant_values=True); s=N.binary_opening(k,np.ones((4,24)))|N.binary_opening(k,np.ones((24,4)))
+    l,_=N.label(s); fr=(l==l[0,0])[1:-1,1:-1]; l,n=N.label(~fr); o=N.find_objects(l); a=[(l[q]==i+1).sum() for i,q in enumerate(o)]
+    pg=int(np.argmax(a)) if a else -1; return fr,[q for i,q in enumerate(o) if i!=pg and a[i]>1500 and a[i]>.97*l[q].size]
+PROFILES=range(106,131,2)
 SHEETS=[330]+list(range(336,344,2))+list(range(346,366,2))+[401,403]
 def main():
     pages={}; cur=None
@@ -70,7 +77,13 @@ def main():
     for k in sorted(set(pages)|set(SHEETS)):
         if only and k not in only: continue
         t,m,E,ix=bw(k); old=ix.copy(); log=[]
+        if k in PROFILES:                                   # wipe each caption panel we letter, so no Japanese is left at its edges
+            fr,pan=frame(old)
+            for q in pan:
+                if any(q[0].start<=(y0+y1)/2<q[0].stop and q[1].start<=(x0+x1)/2<q[1].stop and t for (x0,y0,x1,y1),_,t in pages.get(k,[])): ix[q]=1
         for box,fl,text in pages.get(k,[]): put(ix,box,fl,text,log)
+        if k in PROFILES: 
+            lost=int(((ix>12)&(ix<32)&fr&(ix!=old)).sum()); ix[fr]=old[fr]; print('  panels',[(q[1].start,q[0].start,q[1].stop,q[0].stop) for q in pan],'ink over the surround',lost)
         if k in SHEETS: footer(ix,tpl)
         bad=[l for l in log if l[0]=='DOES NOT FIT']; PREV and Image.fromarray((255-np.minimum(ix,31)*8).astype('u1')).save(PREV+'/%d.png'%k)
         out=[]

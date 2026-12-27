@@ -1,0 +1,2 @@
+cd /home/claude/emu; (setsid nohup python3 rig.py $1 /home/claude/emu/$2.iso /home/claude/emu/bup_$1.bin >/tmp/rig_$1.log 2>&1 &); for i in $(seq 30); do sleep 1; ./q $1 pc >/dev/null 2>&1 && break; done
+./q $1 play /tmp/look/boot.png 4 '.300 D30 .10 U30 .10 *6R12 .20 A12 .1500 S10 .300 ! >menu' && ./q $1 play /tmp/look/a_$1.png 1 "<menu D8 .60 A8 .260 R8 .60 A8 .400 R8 .200 D8 .100 R8 .100 A8 .400 >g1 $(python3 -c "print('R8 .150 '*15)") >g16 R8 .200 >g17 !"

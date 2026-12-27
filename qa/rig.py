@@ -21,6 +21,8 @@ class Rig:
             for _ in range(rep):
                 if t=='!': out.append(s.shot())
                 elif t[0]=='.': s.run('N',int(t[1:]))
+                elif t[0]=='[': s.c('rec /tmp/cap/'+t[1:])
+                elif t==']': s.c('rec off')
                 elif t[0]=='>': s.c('save '+t[1:])
                 elif t[0]=='<': r=s.c('load '+t[1:]); assert r=='ok',(t,r)
                 else:

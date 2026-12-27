@@ -32,7 +32,7 @@ INPUTS = {
     'roms_us/Phantasy Star III - Generations of Doom (USA, Europe).md': '82c7bc027685cc8fc6c9e077beb1a75a',
 }
 EXTERNAL = ["external/psrp/disassembly/text/text1.inc", "external/ps3disasm/ps3.asm", "external/ps4disasm/ps4.asm"]
-RELEASE = "0.6.1"
+RELEASE = "0.6.2"
 RELEASE_MD5 = {
     'ps1/PS.COM': 'afe0a6d65a8fe868d75886e6ebc9d550',
     'ps1/PS1.EXE': '76b12901c6573e9757bc2c2e3758be37',
@@ -47,8 +47,8 @@ RELEASE_MD5 = {
     'shell/SELECT.OVR': 'efcdc5fbecc22da3a7578533dcaf1bc8',
     'shell/TITLE.BIN': '55f96f67c63f5ea74618145339aa2848',
     'shell/BU_DATA.BIN': 'ed3cfa58c443ab7bbf6f1d7f43fbb8a3',
-    'shell/ILL_DATA.BIN': '844634f3a26945463c267f3fee290c97',
-    'shell/ILL_DATA.IDX': 'bd843b43c76d4defafdf42e6fc08aad7',
+    'shell/ILL_DATA.BIN': '0de781806cd6da0fcc052460bf50f6da',
+    'shell/ILL_DATA.IDX': '6a6a21ccb256199f70837bfa751c2812',
     'shell/A.CPK': '07a5d8c1bc6139f0463d9f30df26247d',
     'shell/B.CPK': '030534ad8dea1a00ae1e37f35205d7a7',
     'shell/C.CPK': 'f5a5c7e38dd48e58101d4d23d44b8b99',

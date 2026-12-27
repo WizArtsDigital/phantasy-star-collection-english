@@ -1,6 +1,6 @@
 CHANGE HISTORY AND TECHNICAL NOTES
 ==================================
-Current version: 0.6.1 (all four games and the collection shell). Start with README.md.
+Current version: 0.6.2 (all four games and the collection shell). Start with README.md.
 This is the working log, oldest approach included, so older entries mention files and folders that are not
 in this repo. The 0.4.x and 0.5.x entries are at the end.
 
@@ -242,3 +242,11 @@ real Saturn hardware.
           Gallery: the 128 black-and-white pages were checked. 52 had printed text and are now in English
           (magazine profiles, the making-of comic, storyboards, enemy sheets). The rest are drawings.
           New: shell/build_gallery_bw.py and shell/gallery_bw.txt.
+
+0.6.2 (Dec 27, 2026)
+  Gallery: letters were broken on many of the English pages (small marks in the text, bits of the frame missing).
+          The picture map shows some 8x8 cells mirrored, and the builder ignored that, so a new letter drawn into such
+          a cell came out mirrored. shellfmt.cells() now applies the mirror bits, and redrawn cells never use them.
+          Profile pages: each caption panel is wiped before lettering, and nothing is drawn over the black surround.
+          All 63 relettered pages (11 colour, 52 black and white) were compared cell by cell
+          with the running game: no differences. New: qa/gallery_sweep.py and gallery_sweep2.py.
