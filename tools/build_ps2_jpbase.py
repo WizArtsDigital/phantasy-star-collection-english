@@ -79,6 +79,20 @@ def word_block(dialogs):
 
 from align_dialogs import aligned_blocks
 ALIGNED = aligned_blocks(jp, us)
+# Two blocks are out of step with the text matching; the numbering here comes from the game code of both versions.
+def _run(L, k):
+    """US dialog starting at entry k (1-based) up to its end code"""
+    o = b""
+    while k <= len(L):
+        o += L[k - 1]; k += 1
+        if o and o[-1] >= 0xC4: break
+    return o
+_U = entries(us, ud[17], ud[18])                      # the Commander of Mota
+ALIGNED[17][0:5] = [_U[0] + _U[1], _U[2], _U[3][:-1] + b"\xC3" + _U[4] + _U[5], _U[6] + _U[7], _U[8]]
+_U = entries(us, ud[24], ud[25])                      # story events and the ending: same numbers, a few long ones moved
+ALIGNED[24] = [_run(_U, {0x11: 0x39, 0x1d: 0x3b, 0x24: 0x3d, 0x29: 0x3f}[k]) if k in (0x11, 0x1d, 0x24, 0x29) else _U[k - 1]
+               for k in range(1, 0x39)]
+ALIGNED[24][0x1c] = ALIGNED[24][0x1c].replace(b"\xBB" + _U[0x3a][1:2], b"\xBB\x00" + _U[0x3a][1:2], 1)   # "Rolfand the rest": a space was missing
 jp_counts, new_blocks, new_starts = [], [], []
 for i in range(26):
     J = entries(jp, jd[i], jd[i + 1]); U = ALIGNED[i]
@@ -190,6 +204,12 @@ XB = bytes(exe).index(jp[JB:JB + 0x90]); assert exe[XB + st:XB + st + 36] == jp[
 for o, n in ((0, 68 + 18 * 8), (st, 36)):
     exe[XB + o:XB + o + n] = b[o:o + n]; img[JB + o:JB + o + n] = b[o:o + n]
 print("status labels, jobs, Heal/miss: EXE", hex(XB), "image", hex(JB))
+
+# ---- the library's energy graph: the only picture that differs; its cell layout (above) is the US one, so the tiles must be too
+GR = 0xf000                                                              # dead 68K code after the script; the slot at 0x34cd8 is 47 bytes short
+assert pos <= GR and not [v for v in struct.unpack(f">{len(exe) // 4}I", exe) if LW + GR <= v < LW + GR + 1735]
+img[GR:GR + 1735] = us[0x3838a:0x38a51]
+for o in (0x35428, 0x35954): patch(o, "00234cd8", "%08x" % (LW + GR), "energy graph picture")
 
 assert len(img) == len(jp) and len(exe) == 422832
 open(paths.OUT+"ps2/PS2.EXE", "wb").write(exe)

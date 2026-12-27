@@ -2,7 +2,7 @@
 
 An English translation patch for *Sega Ages: Phantasy Star Collection*, the Japan-only Saturn release of Phantasy Star I-IV.
 
-**Current version: 0.6.0.** All four games, the collection menus, the save screens and the TV commercials are in English. The patch is still in testing.
+**Current version: 0.6.1.** All four games, the collection menus, the save screens and the TV commercials are in English. The patch is still in testing.
 
 ## How it works
 
@@ -12,15 +12,15 @@ The Japanese disc stays the base. The build puts the official US text, fonts, na
 
 | Part | Checked in the Ymir emulator | Still to check |
 | --- | --- | --- |
-| Collection menus | Menus, options, save-memory screens, gallery, all four commercials | "Memory not formatted" screens |
+| Collection menus | Menus, options, save-memory screens, gallery, all four commercials | "Memory not formatted" screens (the console formats its memory at power-on, so they never came up) |
 | Phantasy Star I | All townspeople and event scenes, shops, hospital, church, battles, magic, items, dungeon, one vehicle, ending | A full playthrough |
-| Phantasy Star II | 101 of 119 maps, shops, services, status and equipment screens, battles, level-up, story scenes | The ending, poison/sleep/paralysis icons, a full playthrough |
-| Phantasy Star III | 278 scenes, battles, shops, inn, save, marriage, all four endings | Techniques, technique shop, church, a full playthrough |
-| Phantasy Star IV | All 351 maps, shops, inns, battles, defeat, level-up, save slots | The ending, a full playthrough |
+| Phantasy Star II | 101 of 119 maps, shops, services, status and equipment screens, battles, level-up, story scenes, poison and sleep icons, ending | The paralysis icon, a full playthrough |
+| Phantasy Star III | 278 scenes, battles, shops, inn, save, marriage, all four endings, techniques, technique shop, church | The church reviving someone, a full playthrough |
+| Phantasy Star IV | All 351 maps, shops, inns, battles, defeat, level-up, save slots, ending and credits | A full playthrough |
 
 These checks jumped straight to each place. Nobody has played any of the games from start to finish yet, and nothing has been tested on a real Saturn.
 
-Still in Japanese: 128 black-and-white pages in the Phantasy Star IV gallery (magazine profiles, a manga, storyboards), and the spoken words in the commercials. On-screen text in the commercials has English captions.
+Still in Japanese: tiny handwritten notes inside some storyboard and enemy-sheet sketches in the Phantasy Star IV gallery, a few drawn sound effects, and the spoken words in the commercials. On-screen text in the commercials has English captions.
 
 `CHANGES.txt` has the full history and technical notes.
 
@@ -48,12 +48,12 @@ The Phantasy Star I build was tested with psrp commit `27ff4fc`.
 ## Build
 
 ```
-python build_all.py path/to/PSC_English_0.6.0.ssp
+python build_all.py path/to/PSC_English_0.6.1.ssp
 ```
 
 This checks your files, builds all four games into `out/`, and packages `out/PSC_English.ssp`. The `.ssp` you pass in is a template. Any earlier patch for this disc works. Leave it out to build without packaging.
 
-The build also tells you which files are the same as the tested 0.6.0 release.
+The build also tells you which files are the same as the tested 0.6.1 release.
 
 To make a disc: open the original disc image in Sega Saturn Patcher, add the `.ssp` with *+ Game Patch*, then click *Build Image*.
 

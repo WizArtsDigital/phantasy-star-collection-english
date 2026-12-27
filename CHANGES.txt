@@ -1,6 +1,6 @@
 CHANGE HISTORY AND TECHNICAL NOTES
 ==================================
-Current version: 0.6.0 (all four games and the collection shell). Start with README.md.
+Current version: 0.6.1 (all four games and the collection shell). Start with README.md.
 This is the working log, oldest approach included, so older entries mention files and folders that are not
 in this repo. The 0.4.x and 0.5.x entries are at the end.
 
@@ -231,3 +231,14 @@ real Saturn hardware.
           Title logo and debug menu in English.
   PS IV:  Save-slot name, erase prompt, defeat line, inn line and yes/no boxes fixed.
           "Disappearing sprites" was not reproduced: all 351 maps were compared with the Japanese disc.
+
+0.6.1 (Dec 26, 2026)
+  PS II:  Script blocks 0x11 (the Commander) and 0x18 (story events, ending) were out of step with the game's own numbers.
+          The Commander repeated the mission when you brought the recorder back, and later story lines and the last
+          hero's line in the ending came from the wrong scene. Numbering now comes from the 68K code of both versions.
+          The library's energy graph was scrambled (US layout with Japanese tiles). Now the US picture is used.
+          "Rolfand the rest": missing space added.
+  PS IV:  Staff names in the ending credits were garbled. Fixed.
+          Gallery: the 128 black-and-white pages were checked. 52 had printed text and are now in English
+          (magazine profiles, the making-of comic, storyboards, enemy sheets). The rest are drawings.
+          New: shell/build_gallery_bw.py and shell/gallery_bw.txt.

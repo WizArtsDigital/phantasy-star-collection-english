@@ -55,7 +55,7 @@ def _save(k,t,m,E,old,new,log,mode):
         assert len(c)<=cap,('stream too long',j,len(c),cap); B[o:o+cap]=c.ljust(cap,b'\0'); V[2*j+1]=max(len(c),s) if len(c)<=s else len(c)
         log.append((j,len(c),s))
 def HD(t,A):
-    n0=(len(t)-2)//64; h=struct.unpack('>H',t[:2])[0]; assert h in(n0*2,n0),(h,n0); assert len(A)//64<=2400
+    n0=(len(t)-2)//64; h=struct.unpack('>H',t[:2])[0]; assert h in(n0*2,n0),(h,n0); assert len(A)//64<=2600
     return struct.pack('>H',h//n0*(len(A)//64))+A.tobytes()
 def blit(ix,P,box,img):
     x0,y0,x1,y1=box; ix[y0:y1,x0:x1]=nearest(np.asarray(img).astype(int),P,1)

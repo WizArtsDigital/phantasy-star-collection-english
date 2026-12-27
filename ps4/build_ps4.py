@@ -22,6 +22,19 @@ def dia_bytes(x):
     ub=bytes.fromhex(x[3])
     return ub if x[0].startswith('TitleText') else titlecase_codes(ub)
 DIA_STRINGS=[dia_bytes(x) for x in _json.load(open(paths.OUT+'ps4/strings.json')) if x[4]=='dia']
+# staff names in the ending: JP bytes (to find them) and US names, straight from the disassembly source
+def credit_names():
+    A=open(DIS+'ps4.asm',encoding='latin1').read().split('\n'); at=[i for i,l in enumerate(A) if l.startswith('CreditTextNames:')]; r=[]
+    for i in at:
+        b=bytearray(); i+=1
+        while not A[i].strip().startswith(('even','charset')):
+            for q,h in re.findall(r'"([^"]*)"|\$([0-9A-F]{2})\b',A[i]): b+=us_text(q) if q else bytes([int(h,16)])
+            i+=1
+        r.append(bytes(b))
+    return r
+from strings_patch import us_text
+CRED_JP,CRED_US=credit_names(); assert CRED_JP.count(b'\xff')==CRED_US.count(b'\xff'),(CRED_JP.count(b'\xff'),CRED_US.count(b'\xff'))
+DIA_STRINGS+=CRED_US.split(b'\xff')[:-1]
 import tail2
 (TAIL_ORDER,TAIL_JP),(_,TAIL_US)=tail2.load()
 TAIL_MSGS=[x for k in TAIL_ORDER for x in TAIL_US[k].rstrip(b'\x00').split(b'\xff') if x]
@@ -269,6 +282,11 @@ final[off2:off2+len(newc2)]=newc2
 ents[2][1]=len(newc2)
 import strings_patch
 strings_patch.apply(final, ents, bind, DISC, encode_msg)
+CRED=b''.join(encode_msg(x)+b'\xff' for x in CRED_US.split(b'\xff')[:-1])
+at=bind.find(CRED_JP); assert at>=0 and bind.find(CRED_JP,at+1)<0
+cn=bisect.bisect_right(starts,at)-1; rel=at-starts[cn]; print('staff names: chunk',cn,'at',hex(rel),'jp',len(CRED_JP),'en',len(CRED))
+q=bytes(final[ents[cn][0]:ents[cn][0]+ents[cn][1]]).find(CRED_JP); assert q>=0 and len(CRED)<=len(CRED_JP),(q,len(CRED),len(CRED_JP))
+final[ents[cn][0]+q:ents[cn][0]+q+len(CRED_JP)]=CRED+bytes(len(CRED_JP)-len(CRED))
 # compact: rewrite every chunk in index order (sector aligned) so grown/moved chunks sit where the
 # originals were instead of at the end of a 22 MB file (shorter CD seeks, smaller patch)
 packed=bytearray(); newents=[]

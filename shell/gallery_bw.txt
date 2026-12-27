@@ -1,0 +1,557 @@
+# IV's black-and-white gallery pages. "@ stream ox oy scale xoff" opens a page and sets how box numbers convert:
+#   x = (bx - xoff)/scale + ox,  y = by/scale + oy.   Then: x0,y0,x1,y1 [flags] | English
+# flags: c centred, i white on black, m comic face, b bold, k keep background (erase nothing), sN largest size, x erase only
+@ 102 285 15 3.4 0
+-14,26,90,54 c|storyboard
+94,122,262,250|Raja, new to Motavia
+272,122,522,250|Raja: "Kind sir, might I trouble you with a question?"
+94,372,262,440|Raja closes in, Gryz flinches
+274,372,522,604|Raja: "What is the tastiest thing on this planet?"||Gryz: "W-well... I do eat a lot of sandworm steak..."
+94,632,262,700|Raja, lost in his own world
+272,632,522,850|Raja: "Sand... worm? Mmm... sounds delicious!"||Gryz: "Wh-what is with this guy..."
+94,888,262,980|A sandworm appears with a boom
+272,888,522,1100|N: "A few days later"|Chaz: "S-sandworms!"|Rune: "Damn! They're attacking from all sides!!"
+268,1130,522,1376|Chaz: "What are you doing, old man!"|Rune: "Cover us, quick!"|Raja: "Heh heh... I've lost my appetite for those..."
+@ 104 10 15 3.1 0
+600,255,1135,460|Looking back, these last two years were all Phantasy Star, all the time. I'll leave the tales of hardship to the "Yoshibon Club" and use this space to show character roughs and tell some inside stories.||          - Yoshibon
+620,520,1130,620|Note: this section is for people who have finished "Phantasy Star: The End of the Millennium".
+680,1148,1030,1256|Size chart: drawn fairly early on, so the characters are old versions, a little different from the final ones.
+1250,170,1865,745 s13|Looking back, these last two years were all Phantasy Star, all the time. I'll leave the tales of hardship to the "Yoshibon Club" and use this space to show character roughs and tell some inside stories.|                        - Yoshibon||Note: this section is for people who have finished "Phantasy Star: The End of the Millennium".
+1250,900,1865,1250 s13|Character size chart|● Drawn fairly early on. The characters are still old versions, a little different from the final ones. This was before Kyra had a rough, and Raja wasn't even planned yet.
+@ 106 0 15 3.4 0
+130,22,950,110 s12|● Chaz before he met Alys. Drawn to work out the character.
+160,108,630,152 x|
+130,154,950,190 s11|● Chaz, rough sketch
+130,240,950,292 s12|Early version ● The chest is a different shape
+130,326,950,512 s12|● Quite a few people never found Megid, it seems. Sega got several calls about it. Then there are people who beat the guardian of Anger Tower too. Amazing.
+130,550,950,1405 s13|At first, Chaz was going to enter the story as an ace professional hunter. That's why the rough sketches show him at 18 to 20, older than he is now. But then the staff said, "Isn't it odd for a professional hunter to be level 1?", so the setting changed. Chaz became a rookie, and at the same time it was decided to give him a mentor.||I kept two things in mind when drawing Rudy (that's his Japanese name; I call him "Ru"). One: make him look like a boy of 16. Two: don't let him look like Rolf from PSII. I only know how to draw one face, after all. Ha ha ha...
+@ 106 290 15 2.8 892
+952,790,1328,1140 s8|At first, Chaz was going to be an ace professional hunter. That's why the rough sketches show him at 18 to 20. But the staff said, "Isn't it odd for a professional hunter to be level 1?", so he became a rookie, and got a mentor. I kept two things in mind when drawing him: make him look 16, and don't let him look like Rolf from PSII. I only know how to draw one face, after all. Ha ha ha...
+975,740,1285,785 cb s15|Chaz Ashley
+1275,322,1400,362|Early version
+1115,400,1245,425|● Chaz, rough
+1455,342,1590,395|● Chaz before he met Alys.
+1165,692,1225,714 c|Final
+1408,1044,1715,1115|● Many people never found Megid. Sega got calls about it.
+1612,345,1672,470 cm s8|The power to ruin...?
+1662,325,1712,410 cm s8|Meg-|id...
+@ 108 30 15 3.4 0
+1140,60,1930,182 s12|First rough|● From when she was still called "Nei".
+1115,232,1930,365 s12|Without her armor|● Used in the scenes after Alys dies.
+1140,415,1930,625 s12|Winter clothes for Dezolis|● That outfit had to be cold on Dezolis, so I prepared this. It was meant for the event scenes but didn't match the battle screen and the little map characters, so it was dropped.
+1125,700,1930,1400 s13|"Rika was going to appear as Nei IV!" It's true. That was the plan. But some of the staff asked, "Nei? After all this time?", and for a while it looked like the long ears she took from Nei would be cut. In the end everyone let me have my way.||In exchange, the tips of her ears became black and she got a new name. Even so, she carries "Nei" with her. "Not being human is nothing to be ashamed of. Be proud of it. You're allowed to be happy." That is what I wanted Rika to say. Did it reach you?
+415,938,890,1350 s8|"Rika was going to appear as Nei IV!" It's true. But some of the staff asked, "Nei? After all this time?", and the long ears were almost cut. In the end everyone let me have my way. In exchange, the tips of her ears became black and she got a new name. "Not being human is nothing to be ashamed of. Be proud of it. You're allowed to be happy." That is what I wanted Rika to say.
+440,890,614,930 cb s15|Rika
+785,392,960,456|Without armor, after Alys dies
+368,762,668,884|Winter clothes for Dezolis (dropped)
+745,784,814,810 c|Final
+@ 110 10 15 3.4 0
+80,34,810,150 s12|First rough I drew|● His look hasn't changed since.
+100,196,810,298 s12|Second rough|● Almost the same as the final.
+80,345,810,420 s12|● Rune around the time he met Alys. A little younger?
+80,455,810,622 s12|Rune in formal dress|● The fifth Lutz in his formal robes, based on a picture I drew for reference.
+80,680,810,1395 s13|"The successor to Lutz, with a twisted personality." This character was first made for "Third", the manga I drew for SPEC. Blue hair from Lutz and a white cape. His image has hardly changed since. I really wanted his clothes to be black, but changed them to green to balance with Rika and Wren.||"Age unknown. He looks young, but nobody knows if he is. He might be about 200." That lovely idea was in the first plan, but it vanished somewhere along the way and only "age unknown" was left.
+@ 110 235 15 3.4 0
+240,890,628,932 cb s15|Rune Walsh
+245,938,640,1355 s8|"The successor to Lutz, with a twisted personality." He was first made for "Third", the manga I drew for SPEC. His image has hardly changed since. I wanted his clothes to be black, but changed them to green to balance with Rika and Wren. "Age unknown. He might be about 200." That lovely idea was in the first plan, but it vanished and only "age unknown" was left.
+245,108,412,176|First rough
+530,86,632,152|Second rough
+205,454,378,498|When he met Alys
+380,810,446,838 c|Final
+825,1270,1095,1366|Formal dress: the fifth Lutz in his robes.
+@ 112 340 15 3.4 828
+905,24,1744,118 s12|Wren, rough sketch|● His weapons were going to plug straight into his arm.
+905,152,1744,256 s12|Second rough|● No "lids" on his shoulders yet.
+905,290,1744,490 s12|● A comic of Wren at work|It's a lie, don't believe it. But it's easy to miss behind Wren's kind smile that Algo really does depend on this sort of danger.
+905,524,1744,1408 s12|Of course, the model for him is Wren from PSIII. In the story, he is an improved version of the "Warren type", an all-purpose android used by the army in the days of PSII. PSIII's Wren is a further step from that Warren, so you could call the two distant cousins. Speaking of Warren, he appears as a monster this time. (That Flare Shot hurt.)||Personally, I really wanted Wren to turn into Sky Wren and Marine Wren too, but we ran into the big question of how people would ride in him, and I had to give up.
+@ 112 30 15 2.8 0
+498,734,700,772 cb s15|Wren
+438,778,795,1120 s8|Of course, the model for him is Wren from PSIII. In the story he is an improved "Warren type", an all-purpose android used by the army in the days of PSII. You could call the two distant cousins. Speaking of Warren, he appears as a monster this time. (That Flare Shot hurt.) I really wanted Wren to turn into Sky Wren and Marine Wren too, but we ran into the question of how people would ride in him, and I had to give up.
+586,76,712,146|Rough: weapon on arm
+532,376,655,428|Second rough
+600,696,652,714 c|Final
+92,1076,384,1144|● Wren at work. It's a lie, don't believe it.
+140,100,228,180 cm|Right, let's put a mountain here...
+100,872,184,972 cm|What fate awaits Algo?
+346,862,398,948 cm|Now, how is Dezolis...
+254,412,294,448 cm|Ah.
+@ 114 20 15 3.4 0
+62,24,846,72 s12|Alys, early version ● Drawn for the proposal
+62,80,680,112 x|
+62,108,846,142 s11|● Alys around the time she met Rune.
+62,170,846,222 s12|● Alys in her sickbed
+62,250,846,460 s12|Alys, rough sketch|● From when I was going around saying, "She's really Amy, thrown into the future when the Noah blew up." Needless to say, that is not the story.
+62,500,920,542 s12|● Alys on her day off
+62,580,846,1395 s12|As I said about Chaz, Alys was born when his setting changed. As the mentor, she was unlucky: it was decided from the start that she would die partway through. I had no clear picture of Chaz's mentor, but the staff said, "Has to be a big sister with wavy hair who throws slicers!", and there she was.||Alys gave me real trouble. I couldn't draw her the way I wanted and practiced in secret. Now she's my favorite.||Speaking of Alys brings up Rune. Was there something between those two in the past...? I leave that to your imagination.
+@ 114 285 15 2.8 894
+990,730,1396,772 cb s15|Alys Brangwin
+995,776,1362,1122 s8|Alys was born when Chaz's setting changed. As the mentor, it was decided from the start that she would die partway through. I had no clear picture of her, but the staff said, "Has to be a big sister with wavy hair who throws slicers!", and there she was. Alys gave me real trouble. I practiced in secret. Now she's my favorite. Was there something between her and Rune in the past...? I leave that to your imagination.
+985,72,1182,168|Alys, rough. "She's really Amy from PSII" (she isn't).
+1288,74,1452,108|For the proposal
+1080,586,1194,622|When she met Rune
+992,704,1092,722|● Sickbed
+1292,552,1346,570 c|Final
+1380,1082,1530,1116|On her day off
+@ 116 320 15 3.4 862
+942,60,1808,156 s12|Hahn, rough sketch|● He, too, hardly changed from this to the final.
+942,196,1808,274 s12|Ending artwork|● Hahn teaching, now an assistant professor.
+940,276,1810,296 x|
+942,336,1850,460 s12|● Poor Hahn looks so unlucky, but he's the only one of the lot whose parents are both alive. And he has a cute girlfriend. I'm jealous.
+942,520,1808,1405 s13|Hahn came together smoothly, without much hesitation. Timid and good-natured, he's a character who could easily fade into the background, yet somehow he stands out. In the early part of the game you'd almost think that he and Alys were the leads. To Alys, he must have been the type she just couldn't help teasing.||It was LOCKY☆P who made him the son of a weapon shop owner. The arms and armor he wears when he comes back at the end were developed together with his father. L.C. came up with that one.
+@ 116 20 15 2.8 0
+520,740,828,780 cb s15|Hahn Mahlay
+72,100,236,276 cm s12|Poor as a church mouse...
+520,788,835,1142 s8|Hahn came together smoothly. Timid and good-natured, he could easily fade into the background, yet somehow he stands out. Early in the game you'd almost think he and Alys were the leads. To Alys, he must have been the type she just couldn't help teasing. It was LOCKY☆P who made him the son of a weapon shop owner. The gear he wears at the end was developed with his father. L.C. came up with that one.
+462,206,600,264|Hahn, rough
+494,618,622,672|Ending: Hahn teaching.
+698,330,758,352 c|Final
+100,1048,384,1102|● He looks unlucky, but both his parents are alive.
+@ 118 20 15 3.4 0
+56,28,857,134 s12|Gryz, rough sketch|● Unlike the final, his lower jaw is split in two. Scary.
+56,180,857,240 s12|● It was settled from the start that he'd use an axe.
+56,295,857,398 s12|● Gryz, afraid of the earthquake (unused art). This scene was going to get a picture too.
+56,440,857,600 s12|● Gryz and Pana in the ending. Gryz has his armor and cape off. Pana was often told, "Your face is scary." Is it?
+56,636,857,1384 s12|A Motavian warrior was in the plan from the very start. His design is based on the Motavians on the game screens of PSI and II. (I ignored the drawing in the PSI manual. That face is far too vicious.) Things like "he has a sister" and "he's afraid of earthquakes" were mostly made up on the spot, but I'm glad we had them. Gryz doesn't stand out much as it is.||Gryz once had a full name, "Pike von Pfon". Later it was decided that Motavians have no family names, and he became plain old Pike. (That's Gryz, in Japan.)
+@ 118 285 15 2.8 894
+1004,746,1140,786 cb s15|Gryz
+982,790,1362,1142 s8|A Motavian warrior was in the plan from the very start. His design is based on the Motavians on the game screens of PSI and II. (I ignored the drawing in the PSI manual. That face is far too vicious.) "He has a sister" and "he's afraid of earthquakes" were made up on the spot, but I'm glad we had them. He once had a full name, "Pike von Pfon". Later it was decided that Motavians have no family names.
+1084,68,1262,118|Gryz, rough. His jaw is split. Scary.
+1150,118,1300,154|● Always an axe
+995,496,1204,548|● Afraid of the earthquake (unused).
+1112,696,1176,718 c|Final
+1506,1040,1728,1114|● Gryz and Pana in the ending. Pana was often told, "Your face is scary."
+@ 120 330 15 3.4 862
+932,24,1798,118 s12|● She was going to break into Nurvus by opening the connectors in her arms.
+932,160,1798,218 s12|● The character Demi was based on
+932,258,1798,316 s12|● Demi, rough sketch. Her arms are bare.
+930,362,1798,560 s12|● Late in the 1900s AW, the previous Nurvus control unit (the same type as Seed) broke down. Demi is the android control unit that Wren built to replace it.
+925,556,1770,580 x|
+932,612,1798,1408 s13|We went to the trouble of making separate systems just for androids, recovery and so on, and it seemed a waste to use them for one character. So a second android was added. I remembered an android girl I had drawn for another project that was dropped, touched her up a little, and she became Demi.||In the story there are other android control units besides Demi and Wren. Looking back, it might have been fun to bring one in, even in a small role, say at the weather center.
+@ 120 20 15 2.8 0
+560,738,698,778 cb s15|Demi
+494,784,846,1134 s8|We went to the trouble of making separate systems just for androids, and it seemed a waste to use them for one character. So a second android was added. I remembered an android girl I had drawn for another project that was dropped, touched her up a little, and she became Demi. There are other android control units besides Demi and Wren. Looking back, it might have been fun to bring one in, say at the weather center.
+328,64,488,102|● Demi's base character
+612,68,728,106|● Rough: her arms are bare.
+360,370,490,440|● She was going to break into Nurvus with her arms.
+528,684,584,706 c|Final
+104,1044,414,1112|● The previous Nurvus control unit (same type as Seed) broke down late in the 1900s AW. Demi is the android Wren built to replace it.
+252,188,298,300 cm|This is goodbye, Chaz.
+126,222,240,320 cm|Farewell. I am grateful to you all.
+@ 122 20 15 3.4 0
+92,36,842,88 s12|● Raja, rough sketch
+92,114,842,256 s12|● One of the first roughs. I think this face settled what Raja would be. I liked it so much that I used it on the status screen.
+92,284,842,392 s12|Raja collapses (unused art)|● Another picture scene, cut to save space.
+92,418,842,574 s12|● A silly old man who never stops making puns, but a gifted magician. He was first to sense that Garuberk Tower was causing Dezolis's blizzards.
+92,602,842,1400 s12|"Su Raja" is Raja's full name. Unlike Gryz's, this one is still official. (I think.)||A "great Dezolisian sage" was to join the party from the first plan, but for the sake of the story he became just another townsman. Then L.C. said, "I can't give up on the great Dezolisian sage!", so part of the story was changed and Raja was born. Only, he isn't a "great sage". He is a "goofy old geezer, for a priest". He isn't around for long, but he leaves a strong impression. It must be the puns.
+@ 122 285 15 2.8 894
+994,742,1196,780 cb s15|Su Raja
+984,786,1310,1134 s8|"Su Raja" is Raja's full name. This one is still official. (I think.) A "great Dezolisian sage" was to join the party from the first plan, but he became just another townsman. Then L.C. said, "I can't give up on the great Dezolisian sage!", so the story was changed and Raja was born. Only, he isn't a "great sage", he is a "goofy old geezer, for a priest". He isn't around for long, but he leaves a strong impression. It must be the puns.
+1074,68,1192,90|Raja, rough
+1182,284,1394,370|● This face settled what Raja would be.
+988,664,1214,718|Raja collapses (cut)
+1216,634,1296,660 c|Final
+1408,1010,1720,1080|● Never stops making puns, but he is a gifted magician.
+1566,116,1610,240 cm|It's true, Gyuna!
+1452,150,1548,268 cm|I really went to Motavia!
+@ 124 330 15 3.4 862
+926,24,1806,170 s12|● Kyra as she appears in the ending, back at the Esper Mansion and in formal dress.
+926,220,1778,340 s12|● Kyra, rough sketch|I couldn't pin her down and was worrying about it.
+926,416,1778,480 s12|● Kyra acting the big sister
+926,545,1778,1385 s13|In the first plan Kyra was called "Nasia". She was always to be a girl from the Esper Mansion, but I couldn't get a feel for her. Then I thought: "A descendant of Rolf from PSII, who won the last battle on the spaceship Noah and came home safely." I got carried away with the fun of that idea and drew Kyra.||Of course, "a descendant of Rolf" was dropped later. (It was decided that nobody knows if Rolf and the others lived or died.) Only her look stayed. And that is why she has blue hair.
+@ 124 20 15 2.8 0
+508,752,820,784 cb s15|Kyra Tierney
+490,788,832,1130 s8|In the first plan Kyra was called "Nasia". She was always to be a girl from the Esper Mansion, but I couldn't get a feel for her. Then I thought: "A descendant of Rolf from PSII, who won the last battle on the Noah and came home." I got carried away with that idea and drew Kyra. Of course it was dropped later. (Nobody knows if Rolf and the others lived or died.) Only her look stayed. That is why she has blue hair.
+124,126,356,176|● Kyra in the ending
+492,256,626,306|● Kyra, rough
+604,328,680,350 c|Final
+452,714,592,734|Big sister
+@ 126 0 15 3.4 0
+112,84,946,322 s13|● One game magazine called Seth a "spy", which I found rather funny. His Corrosion is powerful, so use it all you like while he's on your side.
+112,404,948,1330 s12|"Seth"|The eleventh man in the party. As you know, he is Dark Force. The person he's modeled on really works at Sega. When L.C. suggested putting him in, the staff asked for a "good-natured middle-aged man", and somebody joked, "Then let's make it Mr. S-to!" That settled it. At first Seth was to turn into some other monster, not Dark Force. Then one day, on a whim again: "I know, let's make Seth the human form of Dark Force!" How careless can you get?||"Juza"|His battle graphics were finished first, and the character was worked out from them. But he's on screen so little that it hardly mattered.
+@ 126 270 15 3.4 1321
+1520,900,1840,940 cb s15|People of the Dark
+1530,950,2065,1368 s8|"Seth": The eleventh man in the party. As you know, he is Dark Force. The person he's modeled on really works at Sega. The staff asked for a "good-natured middle-aged man", and somebody joked, "Then let's make it Mr. S-to!" That settled it. At first he was to turn into some other monster. Then one day: "I know, let's make Seth the human form of Dark Force!" How careless can you get?|"Juza": His battle graphics were finished first, and the character was worked out from them. But he's on screen so little that it hardly mattered.
+1660,318,1832,360 b s14|● Seth
+1520,466,1688,508 b s14|● Juza
+2075,1282,2415,1366|● A game magazine called Seth a "spy".
+2104,120,2238,500 cm s18|R|A|A|A|H|!
+@ 128 320 120 3.4 964
+1880,75,1950,220 x|
+1070,56,1916,1050 s12|"Zio"|Zio, the villain of the first half. I was going for a handsome enemy, but it didn't quite work, ha ha... He was to hide a right hand that was slowly turning monstrous under a gauntlet, but we couldn't use that in the game. He had lost his own will and become a servant of Dark Force. I like to think that in his last moments he got it back.||"Lassic"|I planned his return quite early on. Brought back as a half-zombie, he can only keep his power inside the dark force field around the Air Castle. That is why he had to lure Rune and the others there. Even so, he's strong. So strong he may be the toughest boss of all. I hope he rests in peace this time...
+@ 128 0 15 3 1476
+1888,840,2462,1210 s9|"Zio": The villain of the first half. I was going for a handsome enemy, but it didn't quite work, ha ha... He was to hide a right hand that was slowly turning monstrous under a gauntlet, but we couldn't use that. He had lost his own will and become a servant of Dark Force. I like to think he got it back at the end.|"Lassic": I planned his return early on. Brought back as a half-zombie, he can only keep his power inside the dark force field around the Air Castle. That is why he had to lure Rune and the others there. He may be the toughest boss of all. I hope he rests in peace this time...
+2142,90,2290,130 b s15|● Zio
+1880,716,2062,758 b s14|● Lassic
+1740,1084,1880,1136|Lassic's height
+@ 130 10 15 3.4 0
+1200,35,2025,690 s12|Last of all, the people around Chaz and the party.|"Saya": While working on Hahn, I wrote on a whim that he had a cute fiancee back home, so she had to appear. Somebody said, "She's too good for Hahn!"|"Dorin": A magazine called him "the Motavian elder". Wrong. He is only a "well-informed old man", the best friend of Gryz's father.|"Professor Holt": A scholar who thinks logically, even for the academy. His personality has some problems, though.
+1200,712,2025,1405 s12|"The Principal": Poor man, threatened by Zio and by Alys. He does have a name: "Kroft".|"Elder of the Esper Mansion": His name is "Hazari". He looks strong, so I wanted him in the party. I bet he's stronger than Kyra.|"The Archbishop and the High Priest": They're called Ta Suku and Sha Ira. The meeting with the High Priest was going to have a close-up picture.|And that's all. Did you enjoy it? See you again in the "Yoshibon Club".
+462,902,746,946 cb s12|The Watchers
+200,950,1100,1370 s8|Last of all, the people around Chaz and the party. "Saya": While working on Hahn, I wrote on a whim that he had a cute fiancee back home, so she had to appear. Somebody said, "She's too good for Hahn!" "Dorin": Not "the Motavian elder". He is a "well-informed old man", the best friend of Gryz's father. "Professor Holt": A scholar who thinks logically. His personality has some problems. "The Principal": Poor man, threatened by Zio and by Alys. His name is "Kroft". "Elder of the Esper Mansion": His name is "Hazari". I bet he's stronger than Kyra. "The Archbishop and the High Priest": Ta Suku and Sha Ira. And that's all. See you again in the "Yoshibon Club".
+286,132,374,156|● Holt
+494,108,584,134|● Dorin
+812,188,934,222 b|● Saya
+704,444,836,498|● Elder of the Esper Mansion
+328,504,416,530|● Archbishop
+482,846,570,870|● High Priest
+800,856,868,880|● Principal
+@ 132 10 15 2.9 0
+595,28,1185,95 x|
+595,95,1190,168 cim s14|DUN DUN DUUUN!
+745,268,1222,372 cim s13|Da-da dum dum...
+612,176,1275,250 cib s15|The Eggplant and the Endless Washbasin
+170,440,1120,632 cb s26|The Final YOSHIBON CLUB
+300,636,945,692 c s14|- Part 4, and already the last -
+1240,632,1640,682 c s14|BY YOSHIBON!
+1484,764,1656,1156 cm s16|Hi there! I'm Yoshibon!
+1124,722,1466,1012 cm s13|You're probably wondering why I bother, when my real face and name are out already. Well, I have my reasons...
+345,758,580,1040 cm s15|My first time here in two years, and out of the blue...
+145,772,290,1156 cm s15|...this is the last one.
+@ 134 10 15 2.9 0
+190,150,345,365 cm s15|Who are you?
+162,385,330,475 cm s12|SHING!
+752,98,840,250 cm s16|Hm?!
+1112,96,1330,440 cm s13|Now! Explain the "other big reason" you mentioned in issue 8!
+160,668,640,845 cb s14|Phantasy Star: The End of the Millennium|Production Diary
+480,870,640,972 cm s10|Phantasy again? That's all it ever is!
+345,895,390,985 x|
+160,890,335,985 cm s10|But I've done nothing else for two years!
+162,985,238,1075 x|
+1026,652,1296,886 cm s11|My name is Nei Third! Star of the manga "Third" in SPEC.
+840,630,1000,835 cm s12|Well, by way of an excuse for all that...
+700,735,812,905 cm s12|...today's topic is...
+1040,938,1120,1078 cm s10|Not very sure of herself
+1370,636,1480,1010 cm s14|AARGH!
+1530,630,1656,935 cm s13|SLASH! SLASH!
+1470,32,1632,180 cm s13|THRUST!
+@ 136 10 15 2.9 0
+1440,112,1650,400 cm s13|It all began with an article in a certain game magazine...
+1130,145,1362,340 cm s13|I believe it said something like this...
+1032,130,1088,250 cm s12|Hmm.
+862,168,1005,380 cm s12|Will it have an all-star cast?
+860,428,1386,622 c s14|● Phantasy Star side story announced for Game Gear! Old favorites are said to appear.
+880,658,1320,698 cm s10|The real side story was nothing like it...
+650,128,805,410 cm s12|Lutz from I, Nei from II, Wren from III...
+448,125,608,300 cm s12|Yeah, could be fun.
+362,300,520,545 cm s12|Do we even need a hero?
+350,588,815,658 cm s11|In the end they were look-alikes with ties to the originals.
+128,92,330,378 cm s12|Come to think of it, maybe that's when he began to fade into the background.
+134,520,178,600 cm s9|Hmph
+1482,740,1644,926 cm s13|The daydream goes on and on.
+1010,728,1210,1015 cm s13|What if the Algo star system was really a xx of xx? How's that for a story?
+548,756,664,888 cm s12|Totally out of control
+216,745,466,948 cm s13|Yes, so far it was only a daydream...
+155,965,264,1100 cm s13|But one day...
+@ 138 10 15 2.9 0
+1396,48,1588,290 cm s13|...something fell right into my lap.
+1036,56,1310,215 cm s13|"Want to do Phantasy Star IV?"|- The Boss
+1392,312,1600,425 cm s15|FWAP!
+768,28,912,395 cm s11|Note: what he really offered was "Phoenix Rie".
+665,38,712,190 cm s11|And so...
+450,38,566,210 cm s11|the party
+312,38,430,190 cm s11|gathered
+172,38,296,180 cm s11|at last
+1078,494,1206,772 cm s12|And so Phantasy IV began.
+1290,532,1545,576 c s12|Cover of the proposal
+1330,950,1465,985 c s9|proposal
+820,480,1036,745 cm s12|There was a lot more to it, like the presentation to the president...
+588,545,778,1035 cm s11|By the way: people shorten "Phantasy Star" to "PS", but inside the company we call it "Phanta".
+318,452,530,705 cm s12|Day after day of meetings about the setting, story and systems.
+172,930,386,1175 cm s12|The basics were mostly settled around this time.
+172,470,210,595 cm s9|scritch scratch
+205,684,305,752 cm s10|Blah blah
+478,958,530,1095 cm s9|WHIR
+@ 140 10 15 2.9 0
+1430,165,1636,445 cm s13|The story turned out quite different from what we first came up with.
+1052,162,1242,312 cm s12|Alys was supposed to die in Tonoe.
+1050,345,1160,490 cm s10|What? That noisy town? No way!
+866,160,1018,410 cm s12|Rika was supposed to be in an incubation tank.
+436,158,602,470 cm s12|There was to be another Dark Force, shaped like a snake.
+1280,678,1500,702 cm s9|Special guest: Rika
+1340,764,1606,1044 cm s13|But the biggest change of all? This man was never meant to appear.
+1140,735,1298,1070 cm s16|Wh-what?! Not me?!
+972,735,1070,980 cm s14|SHOCK!
+210,775,338,1040 cm s14|Oh, and Seth.
+@ 142 10 15 2.9 0
+1332,32,1530,398 cm s13|Speaking of Seth, his full name is Seth Sizzlabram, apparently...
+1208,170,1290,310 cm s10|So what?
+935,32,1118,218 cm s12|Oh yes, and that's when you ended "Third"!
+710,60,826,300 cm s12|A bit earlier, really...
+565,150,660,440 cm s12|Why was "Third" cancelled?
+362,34,470,350 cm s12|Because of Phantasy! The end!
+205,35,310,340 cm s13|AARGH!
+1418,622,1600,978 cm s13|I'm sorry. I just had no time for SPEC...
+1385,995,1610,1202 cm s10|My real job got busy... which is also why it's going on hiatus now...
+1088,636,1360,972 cm s13|One more thing: nearly all my ideas for "Third" went into Phantasy. That's the big reason...
+974,700,1070,890 cm s9|He was going to be in "Third" too
+702,628,935,890 cm s12|But Rudy's name and other things lived on in Phantasy, so please forgive me.
+430,735,630,925 cm s10|And I think you're where Alys came from, in personality
+612,1030,640,1085 cm s9|Oh?
+172,630,270,895 cm s12|The groundwork is done. On to the real work!
+118,815,152,1025 x|
+@ 144 10 15 2.9 0
+1308,92,1474,350 cm s13|My real job, after all, is graphics.
+1625,215,1690,340 cm s11|Ooh...
+1415,395,1475,535 cm s9|CLICK CLICK
+964,92,1228,345 cm s13|I started with the living monsters in my charge, then the players in the battle scenes.
+640,72,700,342 cm s11|Side story|No. 1
+150,85,430,300 cm s13|Please change it so Gryz can equip knives too.
+520,68,622,106 cm s10|L.C.
+112,300,166,336 cm s9|Me
+160,410,218,490 cm s13|OK
+1455,640,1665,890 cm s12|So please fix it so he can swap them.
+1190,655,1385,820 cm s11|Special guest: E-to, programmer
+1050,670,1146,960 cm s12|Aww, what a pain...
+908,652,978,786 cm s11|Days later
+752,690,860,810 cm s13|Hm? Hold on.
+648,770,714,868 cm s12|Huh?
+415,640,585,970 cm s12|What happens if he uses Crash with a knife?
+430,1010,590,1135 cm s9|There's clearly an axe drawn there...
+148,1000,226,1110 cm s13|Oops!
+@ 146 10 15 2.9 0
+1505,28,1680,215 cm s12|Let's forget the knives.
+1090,38,1234,335 cm s12|But E-to has already changed it!
+350,60,480,212 cm s12|Say nothing...
+128,32,270,212 cm s12|They found out later.
+1492,592,1652,850 cm s12|There were other things too, but...
+1410,865,1682,1170 cm s10|Huh? This flame's in the wrong place!|What?|Whoa, this one's broken!|Eek!
+1172,596,1342,852 cm s12|In those days we could still take it easy...
+1240,930,1366,1016 cm s9|We went drinking every week...
+1058,855,1116,1015 cm s9|Ugh... fools!
+1056,1112,1166,1178 cm s9|He was a bit wild back then
+770,562,960,780 cm s12|Dezolis needs more monsters.
+580,775,700,915 cm s12|Shall I draw some?
+335,565,498,890 cm s12|Never mind that! Make the visual scenes, please!
+128,735,290,820 cm s13|YOINK
+@ 148 10 15 2.9 0
+1455,56,1690,270 cm s13|You haven't done any of it yet, have you?!
+845,292,1018,365 cm s12|Blank...
+870,100,1246,240 cmi s16|WHOOSH
+395,82,752,342 cm s13|I put tedious things off until later. That habit of mine led me straight to hell.
+150,180,290,365 cm s10|He brought it on himself, but I won't say so
+670,645,1010,720 c s18|- Summer 1993 -
+1438,812,1654,1036 cm s13|Stuck in the visual scenes
+380,770,550,1090 cm s14|Ugh... I-it'll never be done!
+345,955,410,1120 x|
+1225,845,1290,1035 cm s9|Hair gone wild
+@ 150 10 15 2.9 0
+1555,45,1655,205 cm s10|This many pictures to go...
+1290,65,1410,300 cm s10|...and this many days... one, two, three...
+784,64,985,290 cm s13|I seriously thought about running away.
+620,95,725,425 cm s11|To tell the truth, I barely remember those days...
+424,72,556,438 cm s12|But when I play the game, it all comes back.
+128,75,300,262 cm s10|Oh! I drew this one at dawn after an all-nighter!
+125,366,276,560 cm s12|It's a little sad...
+1566,680,1670,945 cm s12|I made it through somehow...
+1186,680,1340,945 cm s12|When it was all over, it was autumn...
+1540,985,1670,1060 cm s11|Whoosh
+860,655,1036,985 cm s12|And then at last I could join the checking too.
+500,655,800,850 cm s13|But you only checked it for five days, right?
+142,676,368,960 cm s12|Which shows just how far I'd stretched the deadline...
+120,975,250,1165 cm s9|I caused a lot of trouble... Sorry, especially to Y
+@ 152 10 15 2.9 0
+1628,115,1680,370 cm s11|Side story|No. 2
+1420,95,1515,270 cm s11|There you are, hound!
+1262,95,1362,280 cm s12|My gravity spell will clear them!
+1160,235,1222,375 cm s9|Hee hee
+1040,130,1096,230 cm s12|What?!
+600,100,755,320 cm s12|Let's make gravity not work!
+825,95,955,205 cm s10|Heh heh heh
+565,350,625,490 cm s9|Are you a devil?
+290,185,335,325 cm s9|Why go that far
+124,235,250,465 cm s9|Who do you think I am? I'm god!
+1600,625,1672,745 cm s11|Freeze
+1452,640,1508,840 cm s9|GRA VI..
+1640,840,1682,955 cm s9|STOP
+1335,625,1400,745 cm s11|Freeze
+1185,650,1320,865 cm s9|I was dead till a moment ago!
+1185,865,1240,905 x|
+1060,625,1140,745 cm s11|Stay over
+905,695,1012,860 cm s9|Sniff... I want to go home...
+595,618,855,810 cm s12|Bugs even turned up at the last minute...
+160,618,270,770 cm s12|But it shipped.
+480,1078,1330,1155 c s18|- December 17, 1993: safely on sale -
+@ 154 10 15 2.9 0
+1232,40,1390,230 cm s13|Well, that's about it...
+980,42,1178,195 cm s12|There's more I'd like to say, like...
+825,42,940,205 cm s11|How dare you, Hippo Super...
+582,50,720,238 cm s10|Better not say that one, I think.
+826,205,884,300 x|
+190,130,505,320 cm s14|To everyone who bought Phantasy: thank you so much!
+1388,500,1498,720 cm s13|Now it really is the end.
+915,498,1062,745 cm s13|SPEC is going on hiatus. We couldn't save it.
+848,550,900,770 cm s11|I'm sorry.
+545,555,745,780 cm s13|To all of you who have supported SPEC until now...
+432,665,532,845 cm s13|...thank you!
+770,1130,1100,1200 c s20|Goodbye
+@ 286 100 15 3.2 1036
+2062,76,2124,162 cm s8|I like it!
+2136,130,2174,248 cm s8|Ta-da!
+1272,920,1326,1088 cm s9|That's right!
+@ 330 140 15 2.6 0
+272,130,380,172 m s9|Hahn explains
+@ 332 80 15 2.6 688
+940,64,1460,130 cm s15|Splitting monster idea (temp.)
+1222,165,1262,206 cm s12|mouth
+985,888,1220,990 cm s13|tentacles|(can't walk)
+1660,660,1742,706 cm s10|tentacle
+1596,695,1632,722 cm s9|mouth
+1480,884,1512,920 cm s9|eye
+1528,940,1690,990 cm s10|food pouch
+1420,982,1640,1040 cm s13|(split form)
+@ 334 310 15 3.4 471
+640,88,790,116|Birth Valley
+524,136,934,172|Dungeon: 1     Place: Motavia
+524,188,790,222|Type: cave block
+808,188,934,222|Level: easy
+524,240,934,320|Enemies: bio-monsters
+498,646,930,680|How can the petrification be undone?
+476,698,928,732 x|
+548,1074,712,1102 cm s8|Wait, that's too...
+598,1106,690,1136 cm s9|Double.
+552,1140,722,1166 cm s8|At least let me...
+650,1192,716,1220 cm s8|Double.
+748,1080,930,1128 cm s12|Waaah!
+738,1140,802,1168 cm s8|Double.
+734,1330,936,1394 cm s9|Is he ruined? Hahn, in deep trouble!!!
+@ 334 20 15 3.4 0
+588,342,945,625|Professor Holt found!|Birth Valley is a simple, easy dungeon with only one basement floor. Fight through the monsters and you reach an open area with another door. It won't open yet, so this is a dead end. In front of it, Chaz and the others find Holt, turned to stone.|→ Event start
+600,644,776,680|Event:  4
+796,644,996,680|Visual:  1
+606,1074,806,1128 cm s8|Professor! I'll save you right away!
+830,1074,1016,1150 cm s8|So, Alys, about going to Molcum...
+884,1166,986,1202 cm s9|Double.
+602,696,1018,732|Finding Holt, then on to Molcum
+604,744,900,1060|The lost cure, Alshline|Hahn is stunned to see Holt turned to stone. Alys says an ancient curse did it, and that a medicine called "Alshline" may bring him back. The party sets out for the Motavian village of Molcum to find it.|→ Restart from the entrance of Birth Valley
+@ 336 170 0 2.6 0
+446,136,850,312|Holt and the villagers come back to life, as if a thin shell of stone were cracking away.||The next day: they all talk at the inn.
+440,326,850,590|Hahn: "I'll go back to the academy. I have to report what happened."|Chaz: "And Gryz?"|Gryz: "I'm going to Zio's castle!"|Chaz: "Alone? That's crazy!"|Gryz: "No, I'm going! I've made up my mind..."|(Silently, he gets ready to leave.)
+440,604,850,682|(Chaz looks at Alys, hoping she'll speak up.)|Chaz: "Alys..."
+440,700,850,964|Alys: "Hmm... Flattening this Zio might not be a bad idea..."|Chaz: "Alys!"|Gryz: "Alys... thank you."|Alys: "Don't get me wrong, Gryz. I'm just angry he got in the way of my work. Besides..."
+440,980,850,1034|(Then, from outside, a villager's scream.)
+@ 338 155 0 2.6 870
+1346,150,1765,206|N: "Rune, the Dezolis-born master of all magic, is..."
+1346,222,1765,300|Chaz: "Hey, Rune! How about you carry some of this too!!"
+1346,324,1765,400|Rune: "Sorry. I've never carried anything heavier than a staff..."
+1346,402,1765,502|Chaz: "What?! You're older than me (I think)! Don't talk rubbish!!"
+1346,524,1765,578|Rune: "Oh? Then you're saying..."
+1346,672,1765,842|"...that if heavy bags make my fingers numb, and that stops me casting spells, and that gets you killed, and then the whole party is wiped out, that's fine with you! Is that it!!"
+1346,858,1765,890|Chaz: "......"
+1346,908,1765,940|N: "...that kind of person."
+@ 340 170 0 2.6 0
+455,516,726,590|Rika steps forward and gives a small bow
+452,690,726,862|Her face (Chaz's type) and her strange ears: Chaz stares, lost for words
+452,886,726,1026|Rika notices and makes a "Hm?" face
+@ 346 170 0 2.6 740
+1128,132,1536,280|Demi: "There are many other machines stored here. But they haven't been used lately, so they may need maintenance..."
+1128,302,1536,392|Demi: "Good! It's all right. The Land Master can leave at once."
+1128,512,1536,575|"There, it should be fine now!"
+1128,596,1536,632|"Hooray!"
+@ 348 170 0 2.6 0
+446,164,742,228|"I see... So Alys is..."
+446,334,742,474|"The Psycho-wand?"||"Yes. It's the only weapon that can break Zio's barrier."
+446,706,742,826|"Rune... Chaz... Give Chaz your strength."
+@ 350 150 0 2.6 1454
+1872,155,2300,304|Zio: "Ooh... I-impossible! My body should be immortal...! O god, why, why have you forsaken me... Did you deceive me...!"
+1872,366,2300,402|Zio is destroyed
+1872,462,2300,680|Gryz: "We did it! We did it! Zio, we got that Zio... Raaaah!!"|Beside Gryz, roaring with joy, Chaz falls to his knees. Quietly, as if tasting the words:|Chaz: "Alys... it's over..."
+1872,694,2300,884|Chaz: "I'm going into space... I have to go. That's how I feel... For my own sake, too."|Gryz watches the shuttle leave
+1872,920,2300,1012|Demi: "Please, everyone... Come back safely..."
+@ 354 160 0 2.6 792
+1212,155,1644,316|Raja: "Who are you?! You've wrecked my precious temple!!"|Chaz gives ground as Raja rants on
+1212,338,1644,500|Raja: "Now listen! This is a holy... very... old..."|Rika, Wren and the rest file out, and Raja is astonished
+1212,538,1644,600|Raja: "...Wh-who are you people, really?!"
+1210,676,1644,824|Raja: "Hmm... so this is a flying ship... I never thought any were left outside Tyler's village."|Chaz: "What?!"
+1210,836,1644,988|Chaz: "What did you say, old man? There's another spaceship?!"|Raja: "Whoa! Calm down, calm down."
+1212,996,1644,1056|Already, Chaz is calling Raja "old man"
+@ 358 180 0 2.6 1740
+2184,328,2465,420|Wren, playful, gives Chaz and the others a sign
+@ 360 150 0 2.6 0
+432,154,828,268|Thud. Raja collapses... Chaz and Rune can't believe their eyes
+432,276,828,334|Chaz: "Cut it out, old man. That's a bad joke."
+432,346,828,408|Rika: "Raja, hold on... He has a terrible fever!!"
+432,420,828,452|Chaz: "What...?!"
+432,464,828,556|Rune: "Old man! Everyone, get him into bed, quick!"
+440,736,828,800|Rune, Wren! Fall back for now!
+@ 362 150 0 2.6 870
+1284,158,1694,248|Rune drops a bombshell: Lutz has already left this world...
+1284,316,1694,434|Wren: "So a person from 2,000 years ago could not still be alive."
+1284,460,1694,606|Kyra: "Th-that can't be... Everyone believes in him! H-how could this...!!!"
+1284,618,1694,768|Rune: "Calm down, Kyra! It's true that Lutz is gone. But his spirit lives on, even now..."
+1284,772,1694,980|Chaz: "Huh?"|Rune: "Just before he died, Lutz left his will and memories in this Telepathy Ball. They have been passed down ever since to those who carry on his will..."
+1284,1002,1694,1036|Rune: "And now they are here!"
+@ 469 80 15 3.2 0
+562,428,792,502 cm s13|It's basic!
+800,482,1020,560 cm s13|The basics!
+@ 476 80 15 3 0
+560,36,712,58 c|Enemy sheet
+290,136,326,156 x|
+299,136,348,156|Name
+344,140,575,190 m s13|Zio (Nightmare)
+288,428,352,450 x|
+297,428,374,450|Mst:
+288,526,435,548|Item: yes / no
+288,624,352,646 x|
+297,624,374,646|Place:
+356,618,575,690 m s12|Zio's Fort, deep inside Nurvus
+812,76,936,96 c|Image
+655,760,785,782 c|Attacks
+284,1156,322,1178 x|
+293,1156,344,1178|Notes
+324,1150,1100,1198 m s9|Looks like an aristocrat. Cruel, and hates Motavians. A strange man who does not open his mouth, even when he talks.
+304,796,388,820 m s9|Zio's face
+940,108,1062,148 m s8|Nightmare
+998,476,1060,498 m s9|Zio
+@ 478 80 15 3 1122
+1682,36,1828,56 c|Enemy sheet
+1408,136,1444,156 x|
+1417,136,1466,156|Name
+1450,136,1695,210 m s13|Dark Force (Cyber Force)
+1406,428,1470,450 x|
+1415,428,1492,450|Mst:
+1406,526,1550,548|Item: yes / no
+1406,624,1468,646 x|
+1415,624,1490,646|Place:
+1472,624,1696,692 m s11|Artificial planet Zelan, in the main system
+1930,76,2050,96 c|Image
+1776,760,1900,782 c|Attacks
+1402,1156,1440,1178 x|
+1411,1156,1462,1178|Notes
+@ 480 80 15 3 0
+566,26,716,46 c|Enemy sheet
+290,126,326,148 x|
+299,126,348,148|Name
+340,122,580,160 m s13|Dark Ruler II
+288,424,352,446 x|
+297,424,374,446|Mst:
+288,520,392,544|Item: yes /
+288,622,352,644 x|
+297,622,374,644|Place:
+372,618,580,676 m s11|Air Castle, Tower of Evil
+822,64,942,84 c|Image
+664,760,790,782 c|Attacks
+284,1160,322,1182 x|
+293,1160,344,1182|Notes
+326,1154,1000,1186 m s10|A powered-up version of the one that appeared in PSII.
+300,794,508,834 m s9|Idle, as in PSII
+570,794,708,818 m s9|1: lightning
+842,794,966,820 m s9|2: slash
+@ 482 80 15 3 1122
+1684,38,1830,60 c|Enemy sheet
+1414,138,1450,158 x|
+1423,138,1472,158|Name
+1464,170,1690,208 m s13|Irritator
+1410,428,1474,450 x|
+1419,428,1496,450|Mst:
+1410,526,1555,548|Item: yes / no
+1410,624,1474,646 x|
+1419,624,1496,646|Place:
+1934,78,2052,98 c|Image
+1780,760,1900,780 c|Attacks
+1406,1150,1446,1172 x|
+1415,1150,1468,1172|Notes
+@ 482 360 15 3 984
+988,1056,1140,1088 m s9|Kicks
+@ 482 80 15 3 1122
+1500,1044,1760,1096 m s9|Main camera, and laser guns in the sensor pods
+1456,1144,2262,1190 m s9|Made by Dark Force from Zelan's factory block: a many-legged patrol pod. Dark Force's nerve cells are built into its circuits, so it can move like a living thing.

@@ -32,30 +32,30 @@ INPUTS = {
     'roms_us/Phantasy Star III - Generations of Doom (USA, Europe).md': '82c7bc027685cc8fc6c9e077beb1a75a',
 }
 EXTERNAL = ["external/psrp/disassembly/text/text1.inc", "external/ps3disasm/ps3.asm", "external/ps4disasm/ps4.asm"]
-RELEASE = "0.6.0"
+RELEASE = "0.6.1"
 RELEASE_MD5 = {
     'ps1/PS.COM': 'afe0a6d65a8fe868d75886e6ebc9d550',
     'ps1/PS1.EXE': '76b12901c6573e9757bc2c2e3758be37',
-    'ps2/PS2.EXE': '9069ff4f1250c7cdb9b7aed052fa094a',
-    'ps2/PS2IMAGE.BIN': 'fcc9c070d615c7aab90977fe4ee893db',
+    'ps2/PS2.EXE': 'a563e48bc89167b3e4b815744a7ff1d0',
+    'ps2/PS2IMAGE.BIN': '689385799ea5fe6ada2eb5a9bc464b8a',
     'ps3/PS3.EXE': 'f7949aaa6a44fda0022e27222d042fbf',
     'ps3/PS3IMAGE.BIN': '8a9701f289a3dc801c0db23479f7be2f',
     'ps4/PS4.EXE': '3c6f8ffe14bde0778f33e3fab02b8ba7',
-    'ps4/PS4BIND.BIN': '1ee829ceac3834710cba2dbdbfbb865b',
-    'ps4/PS4BIND.IDX': 'adf8ac0b7daedb2b22ef2b9ad1e1b2ff',
+    'ps4/PS4BIND.BIN': 'c19e5280e7e51ae66d87016d56a5460d',
+    'ps4/PS4BIND.IDX': '27997d69111f76c89f711e5097937533',
     'shell/SELECT.BIN': '1dee59dbee78559cf4539f5a86fec1bd',
     'shell/SELECT.OVR': 'efcdc5fbecc22da3a7578533dcaf1bc8',
     'shell/TITLE.BIN': '55f96f67c63f5ea74618145339aa2848',
     'shell/BU_DATA.BIN': 'ed3cfa58c443ab7bbf6f1d7f43fbb8a3',
-    'shell/ILL_DATA.BIN': 'e136c33ed9485a95c1b783636b289c49',
-    'shell/ILL_DATA.IDX': '0b73bf61bffb503daeb8d54e9e3265db',
+    'shell/ILL_DATA.BIN': '844634f3a26945463c267f3fee290c97',
+    'shell/ILL_DATA.IDX': 'bd843b43c76d4defafdf42e6fc08aad7',
     'shell/A.CPK': '07a5d8c1bc6139f0463d9f30df26247d',
     'shell/B.CPK': '030534ad8dea1a00ae1e37f35205d7a7',
     'shell/C.CPK': 'f5a5c7e38dd48e58101d4d23d44b8b99',
     'shell/D.CPK': '6f7d9238657ffd961eeee33925ab60f3',
 }   # what the tested release contains; update when you make a new one
 STEPS = ["ps1/jptext.py", "ps1/build_ps1.py", "tools/build_ps2_jpbase.py", "ps3/textblocks.py", "ps3/build_ps3.py",
-         "ps4/extract_strings.py", "ps4/build_ps4.py", "shell/build_menus.py", "shell/build_gallery.py", "shell/build_videos.py"]
+         "ps4/extract_strings.py", "ps4/build_ps4.py", "shell/build_menus.py", "shell/build_gallery.py", "shell/build_gallery_bw.py", "shell/build_videos.py"]
 
 def md5(p):
     return hashlib.md5(open(p, "rb").read()).hexdigest()
