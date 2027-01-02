@@ -8,7 +8,8 @@ in this repo. The 0.4.x and 0.5.x entries are at the end.
   - PS II: the naming grid's top row was overwritten by the job titles (16-byte entries written as 18), so A-I
     could not be entered and later job titles were shifted. All 26 letters, ADV, RUB and END checked.
   - Disc order: PS IV's data moved from the very end of the disc to the middle of its own music (tools/disc_order.py).
-    Aimed at the long loads and broken PS IV music seen from a CD-R. Checked in the emulator only, not on a Saturn yet.
+    Aimed at the long loads and broken PS IV music seen from a CD-R. Checked in the emulator.
+    The first CD-R may also have been a bad burn. 0.6.3 is burned, not yet confirmed on a real Saturn.
 
 STATUS (Dec 24, 2026): PS II v1.6 + PS IV 0.3.6 are in ONE patch: USE PSC_English_0.3.6.ssp.
   (Numbering: the old PSC_English_v3.x files are the same series, 0.3.x.)
