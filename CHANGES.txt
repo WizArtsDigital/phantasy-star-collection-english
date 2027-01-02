@@ -1,8 +1,14 @@
 CHANGE HISTORY AND TECHNICAL NOTES
 ==================================
-Current version: 0.6.2 (all four games and the collection shell). Start with README.md.
+Current version: 0.6.3 (all four games and the collection shell). Start with README.md.
 This is the working log, oldest approach included, so older entries mention files and folders that are not
 in this repo. The 0.4.x and 0.5.x entries are at the end.
+
+0.6.3 (Jan 1, 2027), after the first test on a real Saturn
+  - PS II: the naming grid's top row was overwritten by the job titles (16-byte entries written as 18), so A-I
+    could not be entered and later job titles were shifted. All 26 letters, ADV, RUB and END checked.
+  - Disc order: PS IV's data moved from the very end of the disc to the middle of its own music (tools/disc_order.py).
+    Aimed at the long loads and broken PS IV music seen from a CD-R. Checked in the emulator only, not on a Saturn yet.
 
 STATUS (Dec 24, 2026): PS II v1.6 + PS IV 0.3.6 are in ONE patch: USE PSC_English_0.3.6.ssp.
   (Numbering: the old PSC_English_v3.x files are the same series, 0.3.x.)

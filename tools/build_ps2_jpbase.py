@@ -194,15 +194,17 @@ def cp(o, n): b[o:o + n] = us[UB + o:UB + o + n]
 cp(0, 8); cp(8, 16); cp(24, 8)                                           # WHO?  /  NEXT  /  ON?
 for o in (32, 44): b[o:o + 8] = bytes.fromhex("707174756e6f7273")        # dead and poisoned icons (HP / LV cells stay)
 assert b[56:62] == b"\xb9" * 6; b[56:68] = us[UB + 56:UB + 68]            # NEXT
-for i in range(8):                                                       # jobs: 9 accent cells + 9 letters here, 8 letters in the US ROM
-    b[68 + 18 * i:86 + 18 * i] = b"\x26" * 9 + us[UB + 68 + 8 * i:UB + 76 + 8 * i] + b"\x26"
+for i in range(8):                                                       # jobs: 16-byte entries, 8 accent cells + 8 letters (the US ROM has only the letters)
+    b[68 + 16 * i:84 + 16 * i] = b"\x26" * 8 + us[UB + 68 + 8 * i:UB + 76 + 8 * i]
+GRID = 0x11340 - JB; assert GRID == 68 + 16 * 8                          # the name-entry grid starts right after the last job
 st = bytes(b).index(bytes.fromhex("b9b9323cb9b93e4fb9b97d798fb93a2e"))
 b[st:st + 16] = bytes.fromhex("70717475" "b9b96a6b" "b9b96c6d" "6e6f7273")  # dead, asleep, paralysed, poisoned
 us_heal = us.index(bytes.fromhex("262626262e45414c262626264d495353"), 0x11400, 0x11700)
 assert b[st + 20:st + 28] == bytes.fromhex("262626262c28422e"); b[st + 20:st + 36] = us[us_heal:us_heal + 16]
 XB = bytes(exe).index(jp[JB:JB + 0x90]); assert exe[XB + st:XB + st + 36] == jp[JB + st:JB + st + 36]
-for o, n in ((0, 68 + 18 * 8), (st, 36)):
+for o, n in ((0, GRID), (st, 36)):
     exe[XB + o:XB + o + n] = b[o:o + n]; img[JB + o:JB + o + n] = b[o:o + n]
+assert exe[0x19adc:0x19adc + 68] == US_GRID and img[0x11340:0x11340 + 68] == US_GRID
 print("status labels, jobs, Heal/miss: EXE", hex(XB), "image", hex(JB))
 
 # ---- the library's energy graph: the only picture that differs; its cell layout (above) is the US one, so the tiles must be too

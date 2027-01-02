@@ -32,12 +32,12 @@ INPUTS = {
     'roms_us/Phantasy Star III - Generations of Doom (USA, Europe).md': '82c7bc027685cc8fc6c9e077beb1a75a',
 }
 EXTERNAL = ["external/psrp/disassembly/text/text1.inc", "external/ps3disasm/ps3.asm", "external/ps4disasm/ps4.asm"]
-RELEASE = "0.6.2"
+RELEASE = "0.6.3"
 RELEASE_MD5 = {
     'ps1/PS.COM': 'afe0a6d65a8fe868d75886e6ebc9d550',
     'ps1/PS1.EXE': '76b12901c6573e9757bc2c2e3758be37',
-    'ps2/PS2.EXE': 'a563e48bc89167b3e4b815744a7ff1d0',
-    'ps2/PS2IMAGE.BIN': '689385799ea5fe6ada2eb5a9bc464b8a',
+    'ps2/PS2.EXE': '932a5e53e41c28e1a6d1fb8315bdb28d',
+    'ps2/PS2IMAGE.BIN': 'dc29b2c4425075343882530baf643c29',
     'ps3/PS3.EXE': 'f7949aaa6a44fda0022e27222d042fbf',
     'ps3/PS3IMAGE.BIN': '8a9701f289a3dc801c0db23479f7be2f',
     'ps4/PS4.EXE': '3c6f8ffe14bde0778f33e3fab02b8ba7',

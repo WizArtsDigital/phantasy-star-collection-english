@@ -2,7 +2,7 @@
 Usage: make_ssp_all.py any_existing.ssp output.ssp"""
 import os as _os, sys as _sys; _sys.path[:0]=[_os.path.dirname(_os.path.abspath(__file__)), _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),'tools')]
 import paths
-import sys, zipfile, hashlib, bsdiff4, time
+import os, sys, zipfile, hashlib, bsdiff4, time
 tpl, outp = sys.argv[1], sys.argv[2]
 files = {
     "PS1.EXE._DFR": ("PS1.EXE", "ps1/PS1.EXE"),
@@ -29,6 +29,10 @@ for name, (orig, new) in files.items():
 for i in zin.infolist():
     if i.filename.endswith("._DFR"): continue
     data = zin.read(i.filename)
+    if i.filename == "driveOrder.txt":                      # Phantasy Star IV nearer the centre: see disc_order.py
+        from disc_order import reorder
+        size = lambda n: (lambda q: os.path.getsize(q) if os.path.exists(q) else 1 << 20)(paths.DISC + n.replace("\\", "/"))
+        data = reorder(data.decode(), size).encode()
     if i.filename == "changes.md5": data = ("\r\n".join(md5) + "\r\n").encode()
     zout.writestr(i.filename, data)
 zout.close()
